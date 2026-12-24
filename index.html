@@ -160,6 +160,18 @@ nav button{width:52px;border-radius:50%}
 .feat{display:flex;gap:12px;align-items:center}.feat i{font-style:normal;font-size:24px}
 button.link{background:none;color:var(--mute)}
 nav{max-width:calc(100% - 16px)}@media(max-width:360px){main{padding-inline:12px}nav{gap:2px}nav button{width:44px;height:44px;padding:11px}}
+#wiz{display:grid;gap:14px;min-height:calc(100vh - 140px);grid-template-rows:auto 1fr auto}#data>div{min-width:0}
+.wtop{display:flex;gap:12px;align-items:center}.wtop .track{flex:1}.wback{background:none;color:var(--fg);font-size:28px;padding:0 6px;line-height:1}
+.wbody{display:grid;gap:10px;align-content:start;text-align:center;animation:wslide .4s var(--ease)}@keyframes wslide{from{opacity:0;transform:translateX(var(--dx))}}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);color:var(--fg);border-radius:18px;padding:16px;transition:background .25s,transform .25s var(--ease)}.opt i{font-style:normal;font-size:24px}.opt.on{background:var(--lime)}.opt:active{transform:scale(.97)}
+.num{font-size:64px;font-weight:800;color:var(--fg);font-variant-numeric:tabular-nums}.num small{font-size:16px;color:var(--mute)}
+.pm{gap:10px}.pm button{width:44px;height:44px;padding:0;flex:none;background:var(--card);color:var(--fg);font-size:22px}
+#wr{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:44px;background:repeating-linear-gradient(90deg,#aab4cc 0 1px,transparent 1px 9px) center/100% 22px no-repeat}
+#wr::-webkit-slider-thumb{-webkit-appearance:none;width:6px;height:44px;border-radius:4px;background:var(--blue);cursor:pointer}#wr::-moz-range-thumb{width:6px;height:44px;border:0;border-radius:4px;background:var(--blue)}
+.bmibar{position:relative;height:8px;margin:10px 0 4px;border-radius:8px;background:linear-gradient(90deg,#3d6bff,#1f9d55 30%,#e8c02e 48%,#d93f3f)}.bmibar i{position:absolute;top:-4px;width:6px;height:16px;margin-left:-3px;border-radius:4px;background:var(--fg);transition:left .3s var(--ease)}
+.days{display:grid;grid-template-columns:1fr 1fr;gap:8px}.days .opt{justify-content:center;padding:13px}
+#werr{color:#c0262d;margin:0}.load{grid-row:1/-1;align-self:center;text-align:center}
+.plan svg{width:100%;height:auto;margin-top:6px}.plan path{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round}.plan circle{fill:var(--blue)}.plan strong{color:var(--fg)}
 </style>
 <main>
 <section id="intro">
@@ -171,6 +183,8 @@ nav{max-width:calc(100% - 16px)}@media(max-width:360px){main{padding-inline:12px
 </section>
 <section id="daftar" hidden></section>
 <section id="data" hidden>
+<div id="wiz"></div>
+<div id="oldform" hidden>
 <div><h1>Data tubuhmu</h1><p>Dipakai untuk menghitung kebutuhanmu</p></div>
 <form id="f" novalidate>
 <label>Jenis kelamin<select id="sex"><option value="m">Laki-laki</option><option value="f">Perempuan</option></select></label>
@@ -187,6 +201,7 @@ nav{max-width:calc(100% - 16px)}@media(max-width:360px){main{padding-inline:12px
 <div id="err" role="alert"></div>
 <button>Hitung sekarang</button>
 </form>
+</div>
 </section>
 <section id="hasil" hidden></section>
 <section id="home" hidden></section>
@@ -224,7 +239,7 @@ let R;
 // arah geser mengikuti posisi: tujuan di kanan masuk dari kanan, di kiri masuk dari kiri
 const ORDER={data:-2,hasil:-1,home:0,stat:1,catat:2,intro:-4,daftar:-3,latih:3,akun:4};let POS=-2;
 const slideDir=d=>document.documentElement.style.setProperty('--dx',Math.sign(d)*56+'px');
-function show(id,pos=ORDER[id]){stopPlay();slideDir(pos-POS);POS=pos;$(id).hidden=true;void $(id).offsetWidth;for(const s of ['intro','daftar','data','hasil','home','akun','catat','stat','latih','play'])$(s).hidden=s!==id;document.querySelector('nav').hidden=!['home','akun','catat','stat','latih'].includes(id);scrollTo(0,0)}
+function show(id,pos=ORDER[id]){stopPlay();if(id==='data')wizStart();slideDir(pos-POS);POS=pos;$(id).hidden=true;void $(id).offsetWidth;for(const s of ['intro','daftar','data','hasil','home','akun','catat','stat','latih','play'])$(s).hidden=s!==id;document.querySelector('nav').hidden=!['home','akun','catat','stat','latih'].includes(id);scrollTo(0,0)}
 function run(f){const t0=performance.now();f(0);(function step(t){const k=Math.min(1,Math.max(0,(t-t0)/1200));f(1-(1-k)**3);if(k<1)requestAnimationFrame(step)})(t0)}
 const countBf=()=>run(k=>$('bf').textContent=(R.bf*k).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1})+'%');
 function count(){const ring=document.querySelector('.ring'),el=ring.querySelector('b'),left=R.target-total(todayLog()).k;
@@ -481,9 +496,9 @@ const newPL=()=>({days:[...ROT,'R'],time:'17:00',safe:false,dose:{}});
 let PL=newPL(),EX={};try{PL={...PL,...JSON.parse(localStorage.getItem('plan'))};EX=JSON.parse(localStorage.getItem('ex'))||{}}catch{}
 const savePL=()=>{try{localStorage.setItem('plan',JSON.stringify(PL));localStorage.setItem('ex',JSON.stringify(EX))}catch{}};
 const todayIdx=()=>(new Date().getDay()+6)%7, todayF=()=>PL.days[todayIdx()];
-const low=k=>R.bmi>=30?({jack:'step',knee:'march',climb:'bridge'}[k]||k):k;
+const low=k=>R.bmi>=30||PL.knee?({jack:'step',knee:'march',climb:'bridge'}[k]||k):k;
 // [set, nilai, satuan]
-function dose(f,k){const sec=f==='C'||k==='plank',d=PL.dose[f+k]||[F[f][3],f==='J'?45:sec&&f!=='C'?30:F[f][4]];return[d[0],d[1],f==='J'?'menit':sec?'detik':'repetisi']}
+function dose(f,k){const sec=f==='C'||k==='plank',l=PL.lvl||0,d=PL.dose[f+k]||(f==='J'?[1,45]:[F[f][3]+(l?1:0),(sec&&f!=='C'?30:F[f][4])+(l>1&&!sec?3:0)]);return[d[0],d[1],f==='J'?'menit':sec?'detik':'repetisi']}
 const dz=(f,[s,v,u])=>f==='J'?`${v} menit`:`${s} ${f==='C'?'ronde':'set'} × ${v} ${u}`;
 function burn(f){if(f==='J'||f==='R')return[f==='J'?dose(f,'walk')[1]:0,0];
   const min=Math.round(F[f][2].reduce((t,k)=>{const[s,v,u]=dose(f,k);return t+s*(u==='detik'?v+(f==='C'?20:60):v*3+60)},0)/60);
@@ -570,6 +585,69 @@ const enhance=root=>root.querySelectorAll('select').forEach(sel=>{
   opts.forEach(o=>o.onclick=()=>{sel.value=o.dataset.v;sel.dispatchEvent(new Event('change'));closeDD(dd);head.focus()});
   dd.onkeydown=e=>{if(e.key==='Escape'){closeDD(dd);head.focus()}};
 });
+// ===== Onboarding: satu pertanyaan per layar. Jawaban ditulis ke form lama, hitungannya tetap satu tempat =====
+let W={},wi=0,wt=0;
+const WDEF={age:22,h:165,w:65,neck:36,waist:80,hip:95};
+function wizStart(){clearInterval(wt);const d=load('cm',null)||{};
+  W={sex:d.sex,goal:d.goal,act:d.act,t:load('bbt',0)||0,sakit:null,lvl:load('cm',null)?PL.lvl||0:null,days:PL.days.map(x=>x!=='R')};
+  for(const k in WDEF)W[k]=+d[k]||WDEF[k];wi=0;wizDraw()}
+const steps=()=>['sex','goal','age','h','w',...(W.goal<0||W.goal>0?['t']:[]),...(W.goal<0?['pace']:[]),'neck','waist',...(W.sex==='f'?['hip']:[]),'act','sakit','lvl','days'];
+const PICK={
+  sex:['Jenis kelaminmu?','Dipakai untuk rumus lemak tubuh',[['m','👨','Laki-laki'],['f','👩','Perempuan']]],
+  goal:['Apa tujuanmu?','Rencana makan dan latihan mengikuti ini',[[-500,'🔥','Turunkan berat badan'],[0,'⚖️','Jaga berat badan'],[300,'💪','Naikkan berat dan otot']]],
+  pace:['Secepat apa?','Lebih cepat berarti makan lebih sedikit',[[-300,'🐢','Stabil dan bertahap'],[-500,'🚀','Lebih cepat']]],
+  act:['Seaktif apa harimu?','Di luar latihan dari app ini',[[1.2,'🪑','Banyak duduk'],[1.375,'🚶','Olahraga ringan 1–3 hari'],[1.55,'🏃','Olahraga 3–5 hari'],[1.725,'🚴','Olahraga 6–7 hari'],[1.9,'🏗️','Kerja fisik berat']]],
+  sakit:['Ada keluhan atau cedera?','Supaya latihannya aman',[['ok','✅','Tidak ada'],['knee','🦵','Lutut'],['back','🔙','Punggung, bahu, atau pergelangan'],['heart','❤️','Jantung, tekanan darah, atau sering pingsan']]],
+  lvl:['Tingkat kebugaranmu?','Menentukan jumlah set',[[0,'🌱','Pemula'],[1,'🌿','Menengah'],[2,'🌳','Lanjutan']]]};
+const RULE={age:['Usiamu?','tahun',''],h:['Tinggi badanmu?','cm',''],w:['Berat badanmu sekarang?','kg',''],t:['Target berat badanmu?','kg',''],
+  neck:['Lingkar leher?','cm','Ukur tepat di bawah jakun, pita tidak menekan'],waist:['Lingkar perut?','cm','Ukur setinggi pusar, badan rileks'],hip:['Lingkar pinggul?','cm','Ukur di bagian bokong paling lebar']};
+function bmiInfo(){const b=W.w/(W.h/100)**2,[txt,col]=b<18.5?['Kurang','#3d6bff']:b<23?['Normal','#1f9d55']:b<25?['Berlebih','#e8862e']:['Obesitas','#d93f3f'];
+  return`<b>IMT ${n(b,1)} · <span style="color:${col}">${txt}</span></b><div class="bmibar"><i style="left:${Math.max(0,Math.min(100,(b-15)/20*100))}%"></i></div>`}
+function goalInfo(){const p=(W.t-W.w)/W.w*100,b=W.t/(W.h/100)**2;
+  if(b<18.5)return'<b>Target ini di bawah berat sehat</b>Coba naikkan sedikit.';
+  if(W.goal<0&&p>=0||W.goal>0&&p<=0)return`<b>Target belum searah</b>Pilih angka di ${W.goal<0?'bawah':'atas'} beratmu sekarang.`;
+  return`<b>${Math.abs(p)<=12?'👍 Target yang wajar':'💪 Target menantang'}</b>${p<0?'Turun':'Naik'} ${n(Math.abs(p),1)}% dari berat sekarang.`}
+function wizDraw(dir=1){
+  const S=steps(),k=S[wi],P=PICK[k],R_=RULE[k];
+  if(k==='t'&&(!W.t||(W.goal<0)!==(W.t<W.w)))W.t=Math.round(W.w+(W.goal<0?-5:4));
+  const [a,b]=k==='t'?LIM.w:R_?LIM[k]:[0,0];
+  $('wiz').innerHTML=`<div class="wtop"><button type="button" class="wback" aria-label="Kembali">‹</button><div class="track"><i style="width:${(wi+1)/S.length*100}%;animation:none"></i></div></div>
+  <div class="wbody" style="--dx:${dir*40}px"><h1>${P?P[0]:R_?R_[0]:'Latihan hari apa saja?'}</h1><p>${P?P[1]:R_?R_[2]:'Hari lain jadi hari istirahat'}</p>
+  ${P?P[2].map(([v,e,t])=>`<button type="button" class="opt${W[k]===v||(k==='goal'&&v<0&&W.goal<0)||(k==='pace'&&W.goal===v)?' on':''}" data-v="${v}"><i>${e}</i>${t}</button>`).join('')
+  :R_?`<div class="num"><span id="wv">${W[k]}</span><small> ${R_[1]}</small></div>
+    <div class="row pm"><button type="button" data-d="-1" aria-label="Kurangi">−</button><input type="range" id="wr" min="${a}" max="${b}" value="${W[k]}" aria-label="${R_[0]}"><button type="button" data-d="1" aria-label="Tambah">+</button></div>
+    ${k==='w'||k==='t'?'<div class="card" id="wi"></div>':''}`
+  :`<div class="days">${PANJANG.map((d,i)=>`<button type="button" class="opt${W.days[i]?' on':''}" data-day="${i}">${d}</button>`).join('')}</div>
+    <label>Jam latihan<input type="time" id="wjam" value="${PL.time}"></label>`}
+  <p id="werr" role="alert"></p></div>
+  ${P?'':`<button type="button" class="wnext">${wi===S.length-1?'Susun rencanaku':'Lanjutkan'}</button>`}`;
+  const q=s=>$('wiz').querySelector(s),all=s=>$('wiz').querySelectorAll(s);
+  q('.wback').hidden=wi===0&&!load('cm',null)&&!!window.loginRequired;
+  q('.wback').onclick=()=>{if(wi){wi--;wizDraw(-1)}else load('cm',null)?tab(4):show('intro')};
+  all('[data-v]').forEach(x=>x.onclick=()=>{const v=x.dataset.v;W[k]=isNaN(v)?v:+v;if(k==='pace')W.goal=W.pace;all('[data-v]').forEach(y=>y.classList.toggle('on',y===x));setTimeout(wizNext,220)});
+  if(R_){const set=v=>{W[k]=Math.max(a,Math.min(b,v));q('#wr').value=W[k];$('wv').textContent=W[k];if(k==='w')$('wi').innerHTML=bmiInfo();if(k==='t')$('wi').innerHTML=goalInfo()};
+    q('#wr').oninput=e=>set(+e.target.value);all('[data-d]').forEach(x=>x.onclick=()=>set(W[k]+ +x.dataset.d));set(W[k])}
+  all('[data-day]').forEach(x=>x.onclick=()=>{const i=+x.dataset.day;W.days[i]=!W.days[i];x.classList.toggle('on',W.days[i])});
+  if(q('.wnext'))q('.wnext').onclick=()=>{
+    if(k==='waist'&&W.waist-W.neck<15){$('werr').textContent='Lingkar perut harus jauh lebih besar dari leher. Cek ukurannya.';return}
+    if(k==='days'){if(W.days.filter(Boolean).length<2){$('werr').textContent='Pilih minimal 2 hari.';return}PL.time=$('wjam').value||'17:00'}
+    wizNext()}}
+function wizNext(){if($('data').hidden)return;if(wi<steps().length-1){wi++;wizDraw(1)}else wizDone()}
+function wizDone(){
+  if(W.goal<0&&W.pace)W.goal=W.pace;
+  PL.lvl=W.lvl||0;if(W.sakit){PL.knee=W.sakit==='knee';PL.safe=W.sakit==='ok'}
+  if(String(W.days)!==String(PL.days.map(x=>x!=='R'))){let j=0;PL.days=W.days.map(on=>on?ROT[j++%ROT.length]:'R')}
+  savePL();keep('bbt',W.goal?W.t:0);
+  for(const k of ['sex','act','goal',...Object.keys(WDEF)])$(k).value=W[k];
+  $('wiz').innerHTML='<div class="load"><div class="num" id="pct">0%</div><p>Menyusun rencana pribadimu…</p><div class="track"><i id="pbar" style="width:0;animation:none"></i></div></div>';
+  let p=0;clearInterval(wt);wt=setInterval(()=>{if($('data').hidden)return clearInterval(wt);p=Math.min(100,p+4);$('pct').textContent=p+'%';$('pbar').style.width=p+'%';
+    if(p===100){clearInterval(wt);$('f').requestSubmit();if(!$('hasil').hidden)planCard();else{wi=0;wizDraw()}}},70)}
+// perkiraan waktu: 7.700 kkal kira-kira 1 kg
+function planCard(){const hari=PL.days.filter(x=>x!=='R').length,beda=W.goal?Math.abs(W.w-W.t):0,harian=Math.abs(R.tdee-R.target);
+  const el=document.createElement('div');el.className='card plan';
+  const kapan=beda&&harian>50&&(W.t<W.w)===(W.goal<0)?new Date(Date.now()+Math.ceil(beda*7700/harian)*864e5).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'';
+  el.innerHTML=`<b>Rencanamu siap</b>${kapan?`Perkiraan <strong>${n(W.t)} kg</strong> sekitar <strong>${kapan}</strong><svg viewBox="0 0 300 90" role="img" aria-label="Perkiraan perubahan berat badan"><path d="${W.goal<0?'M8 14C90 18 150 72 292 74':'M8 74C90 70 150 16 292 14'}"/><circle cx="8" cy="${W.goal<0?14:74}" r="5"/><circle cx="292" cy="${W.goal<0?74:14}" r="5"/></svg><span class="row"><span>Hari ini ${n(W.w)} kg</span><span>${n(W.t)} kg</span></span>`:''}<p>Latihan ${hari} hari seminggu, jam ${PL.time}. ${kapan?'Ini hitungan kasar; tiap tubuh berbeda.':''}</p>`;
+  $('hasil').prepend(el)}
 enhance($('data'));
 $('mulai').onclick=()=>{if(!window.googleLogin)return show('data');
   $('daftar').innerHTML=`<div class="logo">👋</div><h1>Buat akunmu</h1><p>Datamu tersimpan online, jadi tidak hilang dan bisa dibuka di HP lain.</p>
@@ -590,4 +668,4 @@ document.querySelector('nav').innerHTML=tabs.map(([t,p])=>`<button aria-label="$
 try{const d=JSON.parse(localStorage.getItem('cm'));if(d){for(const k in d)if($(k))$(k).value=d[k];document.querySelectorAll('select').forEach(x=>x.dispatchEvent(new Event('change')));R=calc(d);render();tab(0)}}catch{}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-<script src="cloud.js?v=3"></script>
+<script src="cloud.js?v=4"></script>
