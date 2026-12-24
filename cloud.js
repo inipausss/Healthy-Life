@@ -13,7 +13,9 @@ function apply(row){
   localStorage.setItem('sync',JSON.stringify({uid:user.id,at:row.updated_at,snap:snap()}));location.reload()}
 
 async function sync(){
-  if(!user||busy)return;busy=true;
+  if(!user||busy)return;
+  if(!Object.keys(localStorage).some(k=>k.startsWith('sb-'))){user=null;return} // data lokal baru dihapus: jangan dipulihkan diam-diam
+  busy=true;
   try{
     const{data:row,error}=await sb.from('user_data').select('data,updated_at').eq('user_id',user.id).maybeSingle();
     if(error)throw error;
@@ -43,13 +45,15 @@ function box(){
   return el}
 function paint(){
   document.querySelectorAll('.cloud').forEach(x=>x.remove());
-  if(!user)document.getElementById('data').append(box());
   const h=[...document.querySelectorAll('#akun h2')].find(x=>x.textContent==='Pengaturan');if(h)h.before(box())}
 
+window.googleLogin=login;
+const err=new URLSearchParams(location.hash.slice(1)||location.search).get('error_description');if(err)toast('Login Google gagal: '+err);
+const next=()=>{if(user&&!localStorage.getItem('cm')&&['intro','daftar'].some(i=>!document.getElementById(i).hidden))show('data')};
 const open=openAkun;openAkun=()=>{open();paint()};
 if(!document.getElementById('home').hidden)render();
 sb.auth.onAuthStateChange((_,session)=>{const id=user?.id;user=session?.user||null;paint();
-  if(user&&user.id!==id)setTimeout(sync)}); // setTimeout: supabase-js melarang query di dalam callback ini
+  if(user&&user.id!==id)setTimeout(()=>sync().then(next))}); // setTimeout: supabase-js melarang query di dalam callback ini
 setInterval(()=>{if(ready&&user&&meta().snap!==snap())sync()},5000);
 document.addEventListener('visibilitychange',()=>{if(ready)sync()});
 })();

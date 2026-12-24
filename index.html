@@ -2,8 +2,12 @@
 <html lang="id">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>Prototipe catat makan</title>
+<title>Healthy Life</title>
 <meta name="claude:search" content="Prototipe app catat makan dan latihan. Isi data tubuh, lihat estimasi lemak tubuh, IMT, dan jatah kalori per jam makan. Tema putih dengan nav bar kaca.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
@@ -11,7 +15,7 @@
 :root{--bg:#fff;--fg:#12151c;--mute:#666e82;--card:#f4f6fb;--blue:#3d6bff;--lime:#c6f432}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font:14px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;margin:0}
-main{max-width:400px;margin:auto;padding-block:20px 110px;padding-inline:16px}
+main{max-width:480px;margin:auto;padding-block:20px 110px;padding-inline:16px}
 h1{font-size:24px;margin:0}p{margin:0 0 14px;color:var(--mute);font-size:12px}
 form,section{display:grid;gap:10px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -58,7 +62,7 @@ nav button.on{animation:pop .45s var(--ease)}@keyframes pop{50%{transform:scale(
 main{overflow-x:clip}
 #hasil:not([hidden])>*,#home:not([hidden])>*,#akun:not([hidden])>*,#catat:not([hidden])>*,#stat:not([hidden])>*{animation:slide .55s var(--ease) backwards}
 @keyframes slide{from{opacity:0;transform:translateX(var(--dx,56px))}}
-#data:not([hidden])>*,#data:not([hidden]) #f>*,#latih:not([hidden])>*,#plan>*,#play:not([hidden])>*{animation:slide .55s var(--ease) backwards}
+#intro:not([hidden])>*,#daftar:not([hidden])>*,#data:not([hidden])>*,#data:not([hidden]) #f>*,#latih:not([hidden])>*,#plan>*,#play:not([hidden])>*{animation:slide .55s var(--ease) backwards}
 
 .tone{background:var(--t)}.blue{--t:#cfe0ff}.green{--t:#c6f432}.orange{--t:#ffc078}.red{--t:#ffa8a8}
 .card.tone,.card.tone b{color:var(--fg)}
@@ -152,10 +156,22 @@ nav button{width:52px;border-radius:50%}
 #bbf label,#ownf label{display:block;background:#fff}#bbf button,#ownf button{grid-column:1/-1}#ownf{display:grid;gap:8px;margin-top:8px}
 #own summary,#akun summary{cursor:pointer;font-weight:700;color:var(--fg)}textarea{width:100%;box-sizing:border-box;margin:8px 0;border:1px solid #e3e8f4;border-radius:12px;padding:8px;font:inherit}
 .rem b{display:block;color:var(--fg)}.rem input{border:0;background:none;font:inherit;font-size:16px;color:var(--fg)}.rem a{background:var(--lime);color:#12151c;padding:9px 14px;border-radius:30px;font-weight:700;text-decoration:none}
+.logo{font-size:56px;text-align:center;margin-top:24px}#intro h1,#intro>p,#daftar h1,#daftar>p{text-align:center}
+.feat{display:flex;gap:12px;align-items:center}.feat i{font-style:normal;font-size:24px}
+button.link{background:none;color:var(--mute)}
+nav{max-width:calc(100% - 16px)}@media(max-width:360px){main{padding-inline:12px}nav{gap:2px}nav button{width:44px;height:44px;padding:11px}}
 </style>
 <main>
-<section id="data">
-<div><h1>Kenalan dulu</h1><p>Dipakai untuk menghitung kebutuhanmu</p></div>
+<section id="intro">
+<div class="logo">🥗</div><h1>Healthy Life</h1><p>Teman makan sehat dan olahraga di rumah, dengan menu Indonesia.</p>
+<div class="card feat"><i>🍚</i><span><b>Catat makan</b>Kalau kebanyakan, jatah makan berikutnya disesuaikan</span></div>
+<div class="card feat"><i>🏋️</i><span><b>Latihan di rumah</b>Jadwal harian dengan contoh gerakan, tanpa alat khusus</span></div>
+<div class="card feat"><i>📈</i><span><b>Pantau hasil</b>Berat badan, kalori, dan streak</span></div>
+<button id="mulai">Mulai</button>
+</section>
+<section id="daftar" hidden></section>
+<section id="data" hidden>
+<div><h1>Data tubuhmu</h1><p>Dipakai untuk menghitung kebutuhanmu</p></div>
 <form id="f" novalidate>
 <label>Jenis kelamin<select id="sex"><option value="m">Laki-laki</option><option value="f">Perempuan</option></select></label>
 <div class="two">
@@ -206,9 +222,9 @@ const NAMA={age:'Usia',h:'Tinggi',w:'Berat',neck:'Lingkar leher',waist:'Lingkar 
 const tabs=[['Beranda','<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['Catat','<path d="M12 5v14M5 12h14"/>'],['Statistik','<path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/>'],['Latihan','<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>'],['Akun','<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>']];
 let R;
 // arah geser mengikuti posisi: tujuan di kanan masuk dari kanan, di kiri masuk dari kiri
-const ORDER={data:-2,hasil:-1,home:0,stat:1,catat:2,latih:3,akun:4};let POS=-2;
+const ORDER={data:-2,hasil:-1,home:0,stat:1,catat:2,intro:-4,daftar:-3,latih:3,akun:4};let POS=-2;
 const slideDir=d=>document.documentElement.style.setProperty('--dx',Math.sign(d)*56+'px');
-function show(id,pos=ORDER[id]){stopPlay();slideDir(pos-POS);POS=pos;$(id).hidden=true;void $(id).offsetWidth;for(const s of ['data','hasil','home','akun','catat','stat','latih','play'])$(s).hidden=s!==id;document.querySelector('nav').hidden=!['home','akun','catat','stat','latih'].includes(id);scrollTo(0,0)}
+function show(id,pos=ORDER[id]){stopPlay();slideDir(pos-POS);POS=pos;$(id).hidden=true;void $(id).offsetWidth;for(const s of ['intro','daftar','data','hasil','home','akun','catat','stat','latih','play'])$(s).hidden=s!==id;document.querySelector('nav').hidden=!['home','akun','catat','stat','latih'].includes(id);scrollTo(0,0)}
 function run(f){const t0=performance.now();f(0);(function step(t){const k=Math.min(1,Math.max(0,(t-t0)/1200));f(1-(1-k)**3);if(k<1)requestAnimationFrame(step)})(t0)}
 const countBf=()=>run(k=>$('bf').textContent=(R.bf*k).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1})+'%');
 function count(){const ring=document.querySelector('.ring'),el=ring.querySelector('b'),left=R.target-total(todayLog()).k;
@@ -403,7 +419,7 @@ function openAkun(){
   $('restore').onclick=()=>{try{const o=JSON.parse($('rs').value.replace(/[<>]/g,''));if(!o.cm)throw 0;JSON.parse(o.cm);
     for(const k of KEYS)if(typeof o[k]==='string'){JSON.parse(o[k]);localStorage.setItem(k,o[k])}location.reload()}catch{toast('Teks cadangan tidak valid')}};
   $('close').onclick=()=>tab(0);$('edit').onclick=()=>show('data');
-  $('reset').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent='Ketuk lagi untuk menghapus';return}try{localStorage.clear()}catch{}water=0;LOG={};PL=newPL();EX={};MINE.forEach(i=>FOOD[i][0]='');MINE.length=0;$('f').reset();document.querySelectorAll('select').forEach(x=>x.dispatchEvent(new Event('change')));show('data')};
+  $('reset').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent='Ketuk lagi untuk menghapus';return}try{localStorage.clear()}catch{}water=0;LOG={};PL=newPL();EX={};MINE.forEach(i=>FOOD[i][0]='');MINE.length=0;$('f').reset();document.querySelectorAll('select').forEach(x=>x.dispatchEvent(new Event('change')));show('intro')};
   [...document.querySelector('nav').children].forEach((b,k)=>b.classList.toggle('on',k===4));show('akun');
 }
 function render(){
@@ -555,6 +571,10 @@ const enhance=root=>root.querySelectorAll('select').forEach(sel=>{
   dd.onkeydown=e=>{if(e.key==='Escape'){closeDD(dd);head.focus()}};
 });
 enhance($('data'));
+$('mulai').onclick=()=>{if(!window.googleLogin)return show('data');
+  $('daftar').innerHTML=`<div class="logo">👋</div><h1>Buat akunmu</h1><p>Datamu tersimpan online, jadi tidak hilang dan bisa dibuka di HP lain.</p>
+  <button id="glogin">Daftar / masuk dengan Google</button><button class="ghost" id="tamu">Lanjut tanpa akun</button><button class="link" id="bintro">‹ Kembali</button>`;
+  $('glogin').onclick=window.googleLogin;$('tamu').onclick=()=>show('data');$('bintro').onclick=()=>show('intro');show('daftar')};
 addEventListener('click',e=>{if(!e.target.closest('.dd'))document.querySelectorAll('.dd.open').forEach(closeDD)});
 $('f').onsubmit=e=>{
   e.preventDefault();
