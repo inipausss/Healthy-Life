@@ -185,6 +185,16 @@ main:has(>#data:not([hidden])),main:has(>#daftar:not([hidden])),main:has(>#intro
 button.out{background:#ffecec;color:#c0262d}
 #hasil .foot{position:sticky;bottom:0;background:var(--bg);padding:8px 0;margin:0}.pick-vr:after{left:64px}.wmain .num{margin-bottom:4px}
 .plan svg{width:100%;height:auto;margin-top:6px}.plan path{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round}.plan circle{fill:var(--blue)}.plan strong{color:var(--fg)}
+nav{width:calc(100% - 32px);max-width:420px;justify-content:space-between;padding:10px 16px;border-radius:36px}
+nav button:nth-child(2){margin:-38px 0 0}
+#play.resting{position:fixed;inset:0;z-index:15;background:var(--blue);color:#fff;overflow-y:auto;grid-template-rows:auto auto 1fr auto auto;padding:max(20px,env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));gap:14px}
+#play.resting>.center{align-self:center}#play.resting h1{font-size:30px;text-transform:uppercase;letter-spacing:.08em}#play.resting p{color:#dfe6ff;font-size:14px}
+#play.resting .track{background:#ffffff40}#play.resting .track i{background:var(--lime)}
+.huge{font-size:110px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.peek{display:flex;gap:12px;align-items:center}.peek .fig{width:96px;height:74px;flex:none;background:#fff;border-radius:14px}
+.now{display:inline-block;background:var(--lime);font-weight:800;font-size:12px;letter-spacing:.08em;padding:3px 12px;border-radius:12px;margin-bottom:6px}
+.flash{position:fixed;inset:0;z-index:50;display:grid;place-content:center;font-size:52px;font-weight:800;pointer-events:none;animation:flash .9s ease-in forwards}.flash.g{background:var(--lime);color:var(--fg)}.flash.r{background:var(--blue);color:#fff}@keyframes flash{60%{opacity:1}to{opacity:0}}
+#play.resting #ok{background:#fff;color:var(--blue)}
 </style>
 <main>
 <section id="intro">
@@ -261,7 +271,7 @@ const LIM={age:[18,80],h:[130,220],w:[35,200],neck:[20,60],waist:[50,180],hip:[6
 const NAMA={age:'Usia',h:'Tinggi',w:'Berat',neck:'Lingkar leher',waist:'Lingkar perut',hip:'Lingkar pinggul'};
 const tabs=[['Beranda','<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['Catat','<path d="M12 5v14M5 12h14"/>'],['Statistik','<path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/>'],['Latihan','<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>'],['Akun','<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>']];
 let R,EST=false;
-function show(id){stopPlay();for(const s of ['intro','daftar','data','hasil','home','akun','catat','stat','latih','play'])$(s).hidden=s!==id;document.querySelector('nav').hidden=!['home','akun','catat','stat','latih'].includes(id);scrollTo(0,0);if(id==='data')wizStart()}
+function show(id){stopPlay();if(id!=='play')sleep();for(const s of ['intro','daftar','data','hasil','home','akun','catat','stat','latih','play'])$(s).hidden=s!==id;document.querySelector('nav').hidden=!['home','akun','catat','stat','latih'].includes(id);scrollTo(0,0);if(id==='data')wizStart()}
 function run(f){const t0=performance.now();f(0);(function step(t){const k=Math.min(1,Math.max(0,(t-t0)/600));f(1-(1-k)**3);if(k<1)requestAnimationFrame(step)})(t0)}
 function count(){const ring=document.querySelector('.ring'),el=ring.querySelector('b'),left=R.target-total(todayLog()).k;
   ring.querySelector('span').textContent=left<0?'kkal lebih':'kkal tersisa';
@@ -427,7 +437,7 @@ function drawCatat(){
       card.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{const i=+x.dataset.s;qty[i]=Math.max(0,qty[i]+ +x.dataset.d);$('n'+i).textContent=qty[i]});
       $('use').onclick=()=>{SIM.forEach((f,i)=>{for(let q=0;q<qty[i];q++)cart.push(f)});box.innerHTML='';list()};
     },2200)};rd.readAsDataURL(file);e.target.value=''};
-  $('catat').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=+b.dataset.c;$('q').value='';slideDir(c-cat);cat=c;$('catat').querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));$('foods').classList.remove('still');list()});
+  $('catat').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=+b.dataset.c;$('q').value='';cat=c;$('catat').querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));$('foods').classList.remove('still');list()});
   $('catat').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=+b.dataset.m;if(m===pick)return;pick=m;cart=[];$('scan').innerHTML='';$('catat').querySelector('.chips').style.setProperty('--i',m);$('catat').querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));$('foods').classList.add('still');meal();list()});
 }
 let water=0;try{const x=JSON.parse(localStorage.getItem('air'));if(x.d===today)water=x.v}catch{}
@@ -523,15 +533,15 @@ const low=k=>R.bmi>=30||PL.knee?({jack:'step',knee:'march',climb:'bridge'}[k]||k
 function dose(f,k){const sec=f==='C'||k==='plank',l=PL.lvl||0,d=PL.dose[f+k]||(f==='J'?[1,45]:[F[f][3]+(l?1:0),(sec&&f!=='C'?30:F[f][4])+(l>1&&!sec?3:0)]);return[d[0],d[1],f==='J'?'menit':sec?'detik':'repetisi']}
 const dz=(f,[s,v,u])=>f==='J'?`${v} menit`:`${s} ${f==='C'?'ronde':'set'} × ${v} ${u}`;
 function burn(f){if(f==='J'||f==='R')return[f==='J'?dose(f,'walk')[1]:0,0];
-  const min=Math.round(F[f][2].reduce((t,k)=>{const[s,v,u]=dose(f,k);return t+s*(u==='detik'?v+(f==='C'?20:60):v*3+60)},0)/60);
-  return[min+8,Math.round((f==='C'?6:3)*3.5*(R.w||60)/200*min)]}
+  const lama=(c,r)=>Math.round(F[f][2].reduce((t,k)=>{const[s,v,u]=dose(f,k);return t+s*(u==='detik'?v+(f==='C'?c:r):v*3+r)},0)/60);
+  return[lama(50,65)+8,Math.round((f==='C'?6:3)*3.5*(R.w||60)/200*lama(20,60))]}
 function clash(){return PL.days.map((d,i)=>{const e=(i+1)%7,o=F[d][5].filter(m=>F[PL.days[e]][5].includes(m));return o.length?`${PANJANG[i]} dan ${PANJANG[e]} sama-sama melatih ${o.join(', ')}.`:''}).filter(Boolean)}
 let sel=todayIdx();
 function openLatih(){sel=todayIdx();
   $('latih').innerHTML=`<div><h1>Latihan</h1><p>Home training, tanpa alat khusus</p></div>
   <div class="chips week" style="--c:7;--i:${sel}">${HARI.map((h,i)=>`<button class="${i===sel?'on':''}" data-day="${i}"><span>${h}${i===todayIdx()?'<i></i>':''}</span></button>`).join('')}</div>
   <div id="plan"></div><div id="atur"></div>`;
-  $('latih').querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{const i=+b.dataset.day;if(i===sel)return;slideDir(i-sel);sel=i;
+  $('latih').querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{const i=+b.dataset.day;if(i===sel)return;sel=i;
     $('latih').querySelector('.chips').style.setProperty('--i',i);$('latih').querySelectorAll('[data-day]').forEach(x=>x.classList.toggle('on',x===b));drawPlan()});
   drawPlan();drawAtur();
   [...document.querySelector('nav').children].forEach((b,k)=>b.classList.toggle('on',k===3));show('latih')}
@@ -563,37 +573,55 @@ function drawAtur(){
   <label>Jam latihan<input type="time" id="jam" value="${PL.time}"></label>`;
   $('atur').querySelectorAll('select').forEach(s=>s.addEventListener('change',()=>{const i=+s.dataset.i,v=s.value,r=ROT.indexOf(v);
     if(i===0&&r>-1)PL.days=[...ROT.slice(r),...ROT.slice(0,r),'R'];else PL.days[i]=v;
-    savePL();slideDir(0);drawPlan();drawAtur()}));
+    savePL();drawPlan();drawAtur()}));
   enhance($('atur'));
   $('jam').onchange=e=>{PL.time=e.target.value||'17:00';savePL();toast('Jam latihan disimpan')}}
 // pemutar: pemanasan, set demi set, istirahat, pendinginan
-let tick=0,AC;
-const beep=()=>{navigator.vibrate?.(200);try{const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.25)}catch{}};
+let tick=0,AC,lock=null;
+// layar dijaga tetap menyala selama latihan; kalau tetap mati, waktu dihitung dari jam
+const awake=async()=>{try{if(!lock&&!document.hidden){lock=await navigator.wakeLock.request('screen');lock.onrelease=()=>lock=null}}catch{}};
+const sleep=()=>{lock?.release().catch(()=>{});lock=null};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('play').hidden){awake();try{AC.resume()}catch{}}});
+const tone=(hz,dur,at=0)=>{try{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+at;o.type='square';o.frequency.value=hz;g.gain.value=.25;o.connect(g).connect(AC.destination);o.start(t);o.stop(t+dur)}catch{}};
+// bunyi beda untuk tiap kejadian + kilatan satu layar (sekali saja, bukan berkedip)
+function signal(rest,text){
+  if(rest){tone(520,.3);tone(390,.45,.35);navigator.vibrate?.([400])}else{tone(880,.15);tone(880,.15,.25);tone(1320,.5,.5);navigator.vibrate?.([200,100,200,100,500])}
+  const el=document.createElement('div');el.className='flash '+(rest?'r':'g');el.textContent=text||(rest?'ISTIRAHAT':'MULAI');el.setAttribute('role','status');document.body.append(el);setTimeout(()=>el.remove(),900)}
 const stopPlay=()=>{clearInterval(tick);tick=0};
 function play(f){
   try{AC??=new AudioContext();AC.resume()}catch{}
   const q=[];const moves=F[f][2];
   if(f==='J')q.push({k:'walk',sec:dose(f,'walk')[1]*60});
-  else{q.push({k:'march',sec:300,tag:'Pemanasan'});
-    if(f==='C'){const rounds=Math.max(...moves.map(m=>dose(f,m)[0]));for(let r=0;r<rounds;r++)moves.forEach(m=>{const[s,v]=dose(f,m);if(r<s)q.push({k:low(m),sec:v,tag:`Ronde ${r+1}/${rounds}`,rest:20})})}
-    else moves.forEach(m=>{const[s,v,u]=dose(f,m);for(let i=0;i<s;i++)q.push({k:low(m),[u==='detik'?'sec':'reps']:v,tag:`Set ${i+1}/${s}`,rest:60})});
-    delete q[q.length-1].rest;q.push({k:'stretch',sec:180,tag:'Pendinginan'})}
+  else{q.push({k:'march',sec:300,tag:'Pemanasan',rest:15});const L=PL.lvl||0;
+    if(f==='C'){const rounds=Math.max(...moves.map(m=>dose(f,m)[0]));for(let r=0;r<rounds;r++)moves.forEach(m=>{const[s,v]=dose(f,m);if(r<s)q.push({k:low(m),sec:v,tag:`Ronde ${r+1}/${rounds}`,rest:m===moves[moves.length-1]?90:[45,35,25][L]})})}
+    else moves.forEach(m=>{const[s,v,u]=dose(f,m);for(let i=0;i<s;i++)q.push({k:low(m),[u==='detik'?'sec':'reps']:v,tag:`Set ${i+1}/${s}`,rest:i===s-1?90:60})});
+    q[q.length-1].rest=30;q.push({k:'stretch',sec:180,tag:'Pendinginan'})}
   let i=0;
-  const finish=()=>{stopPlay();const[min,kc]=burn(f);EX[key()]={f,min,kcal:kc};savePL();openLatih();toast(`Latihan selesai${kc?` sekitar ${n(kc)} kkal`:''}`)};
-  const next=()=>{stopPlay();const s=q[i];if(s.rest&&!s.rested){s.rested=true;return screen({k:q[i+1].k,sec:s.rest,tag:'Istirahat',rest:true})}i++;i<q.length?screen(q[i]):finish()};
-  const screen=s=>{stopPlay();let left=s.sec,end=Date.now()+left*1000,paused=false;
+  const finish=()=>{stopPlay();sleep();const[min,kc]=burn(f);EX[key()]={f,min,kcal:kc};savePL();openLatih();toast(`Latihan selesai${kc?` sekitar ${n(kc)} kkal`:''}`)};
+  // t0 = kapan langkah sebelumnya habis, supaya waktu tetap jalan walau layar sempat mati
+  const next=t0=>{stopPlay();const s=q[i];if(s.rest&&!s.rested){s.rested=true;return screen({k:q[i+1].k,sec:s.rest,tag:i?'Istirahat':'Bersiap',rest:true},t0)}i++;i<q.length?screen(q[i],t0):finish()};
+  const screen=(s,t0)=>{stopPlay();const start=t0||Date.now();let left=s.sec,end=start+left*1000,paused=false;
+    if(left)left=Math.max(0,Math.ceil((end-Date.now())/1000));
     const clock=()=>`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
-    $('play').innerHTML=`<div class="row"><span>${i+1} dari ${q.length}</span><button class="ghost" id="quit">Keluar</button></div>
-    <div class="track wide"><i style="width:${i/q.length*100}%;animation:none"></i></div>
-    <div><p>${s.tag||''}</p><h1>${s.rest===true?'Berikutnya: ':''}${M[s.k][0]}</h1></div>
-    <div class="card stage">${fig(s.k)}</div>
-    <div class="big" id="clock">${s.reps?s.reps+'<small> repetisi</small>':clock()}</div>
-    <p>${M[s.k][4].join('. ')}.</p>
-    <button id="ok">${s.reps?'Selesai set':s.rest===true?'Lewati istirahat':'Lewati'}</button>
-    ${s.sec?'<button class="ghost" id="pause">Jeda</button>':''}`;
-    $('quit').onclick=()=>{stopPlay();openLatih()};$('ok').onclick=next;
-    if(s.sec){$('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Lanjut':'Jeda';if(!paused)end=Date.now()+left*1000;$('play').querySelector('svg')[paused?'pauseAnimations':'unpauseAnimations']()};
-      tick=setInterval(()=>{if(paused)return;const l=Math.max(0,Math.ceil((end-Date.now())/1000));if(l!==left){left=l;$('clock').textContent=clock()}if(!left){beep();next()}},200)}};
+    const jeda=s.rest===true; // s.rest berupa angka = lama istirahat setelah gerakan ini
+    $('play').className=jeda?'resting':'';
+    const bar=`<div class="row"><span>Langkah ${i+1} dari ${q.length}</span><button class="ghost" id="quit">Keluar</button></div><div class="track wide"><i style="width:${i/q.length*100}%"></i></div>`;
+    $('play').innerHTML=jeda?`${bar}<div class="center"><h1>${s.tag}</h1><p>${s.tag==='Bersiap'?'Ambil posisi':'Tarik napas, minum sedikit'}</p><div class="huge" id="clock">${clock()}</div></div>
+      <div class="card peek">${fig(s.k)}<span>Berikutnya<b>${M[s.k][0]}</b>${q[i+1].tag||''}</span></div>
+      <div class="two"><button class="ghost" id="more">+15 detik</button><button id="ok">Mulai sekarang</button></div>`
+    :`${bar}<div><span class="now">GERAK</span><h1>${M[s.k][0]}</h1><p>${s.tag||''}</p></div>
+      <div class="card stage">${fig(s.k)}</div>
+      <div class="big" id="clock">${s.reps?s.reps+'<small> repetisi</small>':clock()}</div>
+      <p>${M[s.k][4].join('. ')}.</p>
+      <button id="ok">${s.reps?'Selesai set':'Lewati'}</button>${s.sec?'<button class="ghost" id="pause">Jeda</button>':''}`;
+    scrollTo(0,0);awake();
+    $('quit').onclick=()=>{stopPlay();sleep();openLatih()};$('ok').onclick=()=>{if(s.reps&&q[i].rest)signal(true,i?'':'BERSIAP');else if(jeda)signal(false);next()};
+    if(!s.sec)return;
+    if(jeda)$('more').onclick=()=>{end+=15000;left+=15;$('clock').textContent=clock()};
+    else $('pause').onclick=e=>{paused=!paused;e.target.textContent=paused?'Lanjut':'Jeda';if(!paused)end=Date.now()+left*1000;$('play').querySelector('svg')[paused?'pauseAnimations':'unpauseAnimations']()};
+    tick=setInterval(()=>{if(paused)return;const l=Math.max(0,Math.ceil((end-Date.now())/1000));
+      if(l!==left){left=l;$('clock').textContent=clock();if(jeda&&l<=3&&l>0){tone(880,.12);navigator.vibrate?.(80)}}
+      if(!left){const nx=q[i],toRest=!jeda&&!!nx.rest&&!nx.rested;if(Date.now()-end<1500)signal(toRest,toRest&&!i?'BERSIAP':'');next(end)}},200)};
   show('play',4);screen(q[0])}
 const closeDD=x=>{x.classList.remove('open');x.querySelector('button').setAttribute('aria-expanded','false')};
 const enhance=root=>root.querySelectorAll('select').forEach(sel=>{
