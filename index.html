@@ -41,28 +41,16 @@ nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;st
 .dd i{width:8px;height:8px;border:solid var(--fg);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .35s var(--ease);flex:none}
 .dd.open i{transform:rotate(225deg)}
 .dd{position:relative}
-.list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:#fffffff2;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #e3e8f4;border-radius:18px;padding:2px 6px 6px;box-shadow:0 18px 40px #14235a30;opacity:0;visibility:hidden;transform-origin:top center;transform:translateY(-10px) scale(.92);transition:opacity .25s,transform .45s cubic-bezier(.34,1.45,.64,1),visibility .45s}
+.list{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;background:#fffffff2;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid #e3e8f4;border-radius:18px;padding:2px 6px 6px;box-shadow:0 18px 40px #14235a30;opacity:0;visibility:hidden;transform-origin:top center;transform:translateY(-4px);transition:opacity .18s,transform .18s ease-out,visibility .18s}
 .dd.open .list{opacity:1;visibility:visible;transform:none}
-.list button{display:block;width:100%;text-align:left;background:none;color:var(--fg);font-weight:500;padding:10px 12px;border-radius:12px;margin-top:4px;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .35s var(--ease),background .2s}
-.open .list button{opacity:1;transform:none}
-.open .list button:nth-child(1){transition-delay:0.04s}
-.open .list button:nth-child(2){transition-delay:0.08s}
-.open .list button:nth-child(3){transition-delay:0.12s}
-.open .list button:nth-child(4){transition-delay:0.16s}
-.open .list button:nth-child(5){transition-delay:0.2s}
+.list button{display:block;width:100%;text-align:left;background:none;color:var(--fg);font-weight:500;padding:10px 12px;border-radius:12px;margin-top:4px;transition:background .2s}
 .list button:hover{background:var(--card)}
 .list button[aria-selected=true]{background:var(--lime);font-weight:600}
 :root{--ease:cubic-bezier(.22,1,.36,1)}
 button{transition:transform .2s var(--ease),background .25s}button:active{transform:scale(.96)}
-section:not([hidden])>*,#f>*{animation:in .5s var(--ease) backwards}
-section>:nth-child(2){animation-delay:.05s}section>:nth-child(3){animation-delay:.1s}section>:nth-child(4){animation-delay:.15s}section>:nth-child(n+5){animation-delay:.2s}
-@keyframes in{from{opacity:0;transform:translateY(12px)}}
-nav:not([hidden]){animation:up .6s var(--ease)}@keyframes up{from{opacity:0;translate:0 30px}}
-nav button.on{animation:pop .45s var(--ease)}@keyframes pop{50%{transform:scale(1.12)}}
+section:not([hidden]){animation:in .2s ease-out}
+@keyframes in{from{opacity:0}}
 main{overflow-x:clip}
-#hasil:not([hidden])>*,#home:not([hidden])>*,#akun:not([hidden])>*,#catat:not([hidden])>*,#stat:not([hidden])>*{animation:slide .55s var(--ease) backwards}
-@keyframes slide{from{opacity:0;transform:translateX(var(--dx,56px))}}
-#intro:not([hidden])>*,#daftar:not([hidden])>*,#data:not([hidden])>*,#data:not([hidden]) #f>*,#latih:not([hidden])>*,#plan>*,#play:not([hidden])>*{animation:slide .55s var(--ease) backwards}
 
 .tone{background:var(--t)}.blue{--t:#cfe0ff}.green{--t:#c6f432}.orange{--t:#ffc078}.red{--t:#ffa8a8}
 .card.tone,.card.tone b{color:var(--fg)}
@@ -86,20 +74,19 @@ button.card.promo{background:var(--blue);color:#dfe6ff}.promo b{color:#fff}
 .meal{gap:12px}.grow{flex:1;min-width:0}
 .chart{display:grid;grid-template-columns:repeat(7,1fr);align-items:end;height:128px;margin:8px 0;text-align:center;position:relative}
 .chart:before{content:"";position:absolute;left:0;right:0;bottom:99px;border-top:1.5px dashed #9aa6c4}
-.chart i{display:block;width:16px;margin:0 auto 4px;border-radius:8px;background:var(--blue);transform-origin:bottom;animation:grow .9s var(--ease) backwards}
+.chart i{display:block;width:16px;margin:0 auto 4px;border-radius:8px;background:var(--blue);}
 .chart i.over{background:#ff9f43}
-@keyframes grow{from{transform:scaleY(0)}}
 .head{display:flex;gap:8px;align-items:center}button.chip{background:var(--card);color:var(--fg);padding:11px 14px;font-size:12px;white-space:nowrap}
 .bar{overflow:hidden}.bar i{display:block;height:100%;background:var(--lime);border-radius:6px}
-.chips{display:flex;gap:6px}.chips button{flex:1;padding:9px 4px;background:var(--card);color:var(--fg);font-size:12px}.chips button.on{background:var(--lime)}:is(#catat,#stat,#latih) .chips button.on{background:var(--card)}#stat.still:not([hidden])>*{animation:none}:is(#catat,#stat,#latih) .chips{position:relative}:is(#catat,#stat,#latih) .chips:before{content:'';position:absolute;top:0;bottom:0;left:0;width:calc((100% - (var(--c,4) - 1)*6px)/var(--c,4));border-radius:99px;background:var(--lime);z-index:1;pointer-events:none;transform:translateX(calc(var(--i,0)*(100% + 6px)));transition:transform .45s var(--ease)}.chips span{position:relative;z-index:2}
+.chips{display:flex;gap:6px}.chips button{flex:1;padding:9px 4px;background:var(--card);color:var(--fg);font-size:12px}.chips button.on{background:var(--lime)}:is(#catat,#stat,#latih) .chips button.on{background:var(--card)}:is(#catat,#stat,#latih) .chips{position:relative}:is(#catat,#stat,#latih) .chips:before{content:'';position:absolute;top:0;bottom:0;left:0;width:calc((100% - (var(--c,4) - 1)*6px)/var(--c,4));border-radius:99px;background:var(--lime);z-index:1;pointer-events:none;transform:translateX(calc(var(--i,0)*(100% + 6px)));transition:transform .45s var(--ease)}.chips span{position:relative;z-index:2}
 #foods{display:grid;gap:8px}button:disabled{opacity:.45;cursor:default}
 #save{position:sticky;bottom:90px;z-index:5}
 #toast{position:fixed;left:16px;right:16px;max-width:368px;margin:auto;top:calc(12px + env(safe-area-inset-top,0px));z-index:30;background:var(--fg);color:#fff;text-align:center;padding:12px;border-radius:18px;font-weight:600;opacity:0;transform:translateY(-16px);pointer-events:none;transition:.35s var(--ease)}#toast.show{opacity:1;transform:none}
 .lvl{text-align:center;display:grid;justify-items:center;gap:4px}.lvl p{margin:0}
-.lvl-ring{width:108px;height:108px;border-radius:50%;background:var(--blue);display:grid;place-items:center;position:relative;margin-bottom:10px;animation:pop .6s var(--ease)}
+.lvl-ring{width:108px;height:108px;border-radius:50%;background:var(--blue);display:grid;place-items:center;position:relative;margin-bottom:10px}
 .lvl-ring div{width:88px;height:88px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:40px}
 .lvl-ring span{position:absolute;bottom:-8px;background:var(--lime);font-weight:700;font-size:11px;padding:3px 12px;border-radius:12px;white-space:nowrap}
-.track{width:80%;height:8px;border-radius:8px;background:#e2e7f2;overflow:hidden}.track i{display:block;height:100%;background:var(--blue);transform-origin:left;animation:fill 1s var(--ease)}@keyframes fill{from{transform:scaleX(0)}}
+.track{width:80%;height:8px;border-radius:8px;background:#e2e7f2;overflow:hidden}.track i{display:block;height:100%;background:var(--blue);transform-origin:left}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .tile{text-align:center;padding:12px 6px;font-size:11px;line-height:1.35}.tile i{display:block;font-style:normal;font-size:22px;margin-bottom:4px}.tile strong{display:block;color:var(--fg)}.tile.locked{opacity:.45}
 label.scanbtn{display:block;text-align:center;background:var(--blue);color:#fff;font-weight:700;font-size:14px;padding:14px;cursor:pointer}
@@ -114,8 +101,8 @@ label.scanbtn{display:block;text-align:center;background:var(--blue);color:#fff;
 .find{display:grid;grid-template-columns:1fr 52px;gap:8px}.find label{margin:0;display:grid;align-content:center}.find label.scanbtn{padding:0;border-radius:18px;font-size:20px;place-content:center;height:52px}
 .cats{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.cats button{flex:auto;padding:8px 10px;background:none;color:var(--mute);font-size:12px;white-space:nowrap}.cats button.on{background:var(--fg);color:#fff}
 #foods{grid-template-columns:1fr 1fr;align-items:stretch}#foods>p{grid-column:1/-1}
-.food{background:var(--card);border-radius:20px;padding:12px;display:grid;grid-template-rows:auto auto 1fr auto;border:2px solid transparent;transition:border-color .25s,background .25s;animation:slide .4s var(--ease) backwards;min-width:0}
-#foods.still .food{animation:none}.food.sel{border-color:var(--blue);background:#eef2ff}
+.food{background:var(--card);border-radius:20px;padding:12px;display:grid;grid-template-rows:auto auto 1fr auto;border:2px solid transparent;transition:border-color .25s,background .25s;min-width:0}
+.food.sel{border-color:var(--blue);background:#eef2ff}
 .food>b{font-size:14px;line-height:1.3}.food>span{font-size:11px;color:var(--mute)}.food>strong{font-size:20px;margin-top:6px}.food small{font-size:11px;font-weight:500;color:var(--mute)}
 .food .step{justify-content:flex-end;margin-top:6px}.food .step b{font-size:15px;min-width:16px;text-align:center}.food .step button{font-size:16px;line-height:1}.food .step button.add{background:var(--lime)}
 .tags{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.tags button{flex:none;padding:7px 12px;font-size:12px;background:var(--card);color:var(--fg)}
@@ -126,7 +113,7 @@ label.scanbtn{display:block;text-align:center;background:var(--blue);color:#fff;
 .bento button.promo{display:flex;flex-direction:column;align-items:flex-start;gap:6px;border-radius:18px}.bento .promo em{margin-top:auto;align-self:flex-end}
 .meter strong small{color:#dfe6ff}
 .chart.dense{grid-template-columns:repeat(30,minmax(0,1fr));gap:2px}.chart.dense i{width:100%;max-width:6px}.chart.dense span{display:flex;flex-direction:column;align-items:center;min-width:0;font-size:10px;white-space:nowrap}
-.line{margin-top:10px}.line .bar{margin-top:4px}.line .bar i{background:var(--blue);transform-origin:left;animation:fill .9s var(--ease)}
+.line{margin-top:10px}.line .bar{margin-top:4px}.line .bar i{background:var(--blue);transform-origin:left}
 .tile b{font-size:22px}
 main{padding-block-end:135px}
 nav{gap:2px;padding:7px 8px;border-radius:34px;align-items:center}
@@ -139,7 +126,7 @@ nav button:nth-child(2).on{background:var(--fg);color:var(--lime)}
 nav button>span{display:none}
 nav button{width:52px;border-radius:50%}
 .meter input[type=range]{accent-color:var(--lime);margin:4px 0 8px}.meter .row{gap:8px}
-#picks{display:grid;gap:8px}.pick{display:grid;gap:10px;color:var(--mute);animation:slide .4s var(--ease) backwards}#picks.still .pick{animation:none}
+#picks{display:grid;gap:8px}.pick{display:grid;gap:10px;color:var(--mute)}
 .pick.best{background:#eef2ff;outline:2px solid var(--blue)}.pick strong{font-size:16px;color:var(--fg);white-space:nowrap;margin-left:8px}
 .flag{justify-self:start;background:var(--lime);color:var(--fg);font-size:11px;font-weight:700;padding:2px 10px;border-radius:10px}
 .pick button{padding:9px;background:#fff;color:var(--fg);font-size:13px}.pick.best button{background:var(--blue);color:#fff}
@@ -156,29 +143,55 @@ nav button{width:52px;border-radius:50%}
 #bbf label,#ownf label{display:block;background:#fff}#bbf button,#ownf button{grid-column:1/-1}#ownf{display:grid;gap:8px;margin-top:8px}
 #own summary,#akun summary{cursor:pointer;font-weight:700;color:var(--fg)}textarea{width:100%;box-sizing:border-box;margin:8px 0;border:1px solid #e3e8f4;border-radius:12px;padding:8px;font:inherit}
 .rem b{display:block;color:var(--fg)}.rem input{border:0;background:none;font:inherit;font-size:16px;color:var(--fg)}.rem a{background:var(--lime);color:#12151c;padding:9px 14px;border-radius:30px;font-weight:700;text-decoration:none}
-.logo{font-size:56px;text-align:center;margin-top:24px}#intro h1,#intro>p,#daftar h1,#daftar>p{text-align:center}
-.feat{display:flex;gap:12px;align-items:center}.feat i{font-style:normal;font-size:24px}
 button.link{background:none;color:var(--mute)}
 nav{max-width:calc(100% - 16px)}@media(max-width:360px){main{padding-inline:12px}nav{gap:2px}nav button{width:44px;height:44px;padding:11px}}
-#wiz{display:grid;gap:14px;min-height:calc(100vh - 140px);grid-template-rows:auto 1fr auto}#data>div{min-width:0}
-.wtop{display:flex;gap:12px;align-items:center}.wtop .track{flex:1}.wback{background:none;color:var(--fg);font-size:28px;padding:0 6px;line-height:1}
-.wbody{display:grid;gap:10px;align-content:start;text-align:center;animation:wslide .4s var(--ease)}@keyframes wslide{from{opacity:0;transform:translateX(var(--dx))}}
-.opt{display:flex;gap:12px;align-items:center;text-align:left;background:var(--card);color:var(--fg);border-radius:18px;padding:16px;transition:background .25s,transform .25s var(--ease)}.opt i{font-style:normal;font-size:24px}.opt.on{background:var(--lime)}.opt:active{transform:scale(.97)}
-.num{font-size:64px;font-weight:800;color:var(--fg);font-variant-numeric:tabular-nums}.num small{font-size:16px;color:var(--mute)}
-.pm{gap:10px}.pm button{width:44px;height:44px;padding:0;flex:none;background:var(--card);color:var(--fg);font-size:22px}
-#wr{flex:1;min-width:0;-webkit-appearance:none;appearance:none;height:44px;background:repeating-linear-gradient(90deg,#aab4cc 0 1px,transparent 1px 9px) center/100% 22px no-repeat}
-#wr::-webkit-slider-thumb{-webkit-appearance:none;width:6px;height:44px;border-radius:4px;background:var(--blue);cursor:pointer}#wr::-moz-range-thumb{width:6px;height:44px;border:0;border-radius:4px;background:var(--blue)}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.logo{width:76px;height:76px;border-radius:24px;background:var(--lime);display:grid;place-items:center;margin:0 auto 14px}.logo .ic{width:38px;height:38px}
+#intro:not([hidden]),#daftar:not([hidden]){min-height:calc(100dvh - 40px);align-content:center;gap:10px}#intro h1,#intro>p,.center{text-align:center}#intro h1{font-size:30px;font-weight:800}
+.feat{display:flex;gap:14px;align-items:center;padding:14px}.feat i{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;color:var(--blue);flex:none}#mulai{margin-top:14px}
+#daftar:not([hidden]){grid-template-rows:1fr auto}#daftar .center{align-self:center}.foot{display:grid;gap:8px;margin-top:8px}
+main:has(>#data:not([hidden])),main:has(>#daftar:not([hidden])),main:has(>#intro:not([hidden])){padding-block:20px}
+#wiz{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;gap:16px;height:calc(100dvh - 40px);min-height:520px}#data>div{min-width:0}
+.wtop{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--mute);font-variant-numeric:tabular-nums}.wtop .track{flex:1;height:6px}.track i{transition:width .25s}
+.wback{width:40px;height:40px;padding:8px;border-radius:50%;background:var(--card);color:var(--fg);flex:none}
+.wbody{display:grid;grid-template-rows:auto 1fr auto;gap:12px;min-height:0;overflow-y:auto}.whead h1{font-size:28px;font-weight:800;line-height:1.2}.whead p{font-size:14px;margin:6px 0 0}
+.wmain{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-content:center}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;background:var(--card);color:var(--fg);border:2px solid transparent;border-radius:18px;padding:12px;font-size:15px}.opt i{width:44px;height:44px;border-radius:14px;background:#fff;display:grid;place-items:center;flex:none;color:var(--blue)}.opt.on{border-color:var(--fg);background:#efffc2}.opt.on i{background:var(--lime);color:var(--fg)}
+.num{font-size:64px;font-weight:800;line-height:1.1;text-align:center;font-variant-numeric:tabular-nums}.num small{font-size:16px;color:var(--mute)}
+.scroller{scrollbar-width:none;overscroll-behavior:contain;cursor:grab;user-select:none;border-radius:18px}.scroller::-webkit-scrollbar{display:none}.scroller i{font-style:normal;flex:none;scroll-snap-align:center}
+.pick-hr{position:relative}.pick-hr .scroller{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:96px;background:var(--card);padding-top:14px}
+.pick-hr .scroller:before,.pick-hr .scroller:after{content:'';flex:0 0 calc(50% - 6px)}
+.pick-hr i{width:12px;display:flex;justify-content:center;align-items:flex-end;font-size:12px;color:var(--mute);height:70px;padding:0;position:relative;white-space:nowrap}
+.pick-hr i:before{content:'';position:absolute;top:0;left:5px;width:2px;height:20px;background:#b9c2d8;border-radius:2px}.pick-hr i.mid:before{height:30px}.pick-hr i.big:before{height:40px;background:var(--fg)}
+.pick-hr:after{content:'';position:absolute;left:50%;top:6px;width:4px;height:58px;margin-left:-2px;border-radius:4px;background:var(--blue);pointer-events:none}
+.side{display:grid;grid-template-columns:1fr 130px;align-items:center;gap:12px}
+.pick-vr{position:relative}.pick-vr .scroller{overflow-y:auto;scroll-snap-type:y mandatory;height:300px;background:var(--card)}
+.pick-vr .scroller:before,.pick-vr .scroller:after{content:'';display:block;height:144px}
+.pick-vr i{display:flex;align-items:center;justify-content:flex-end;gap:8px;height:12px;padding-right:14px;font-size:12px;color:var(--mute)}.pick-vr i:after{content:'';width:24px;height:2px;background:#b9c2d8}.pick-vr i.mid:after{width:38px}.pick-vr i.big:after{width:54px;background:var(--fg)}
+.pick-vr:after{content:'';position:absolute;right:10px;left:10px;top:148px;height:4px;border-radius:4px;background:var(--blue);pointer-events:none}
+.pick-wheel{position:relative;max-width:220px;width:100%;margin:auto}.pick-wheel .scroller{overflow-y:auto;scroll-snap-type:y mandatory;height:280px;-webkit-mask:linear-gradient(#0000,#000 35% 65%,#0000);mask:linear-gradient(#0000,#000 35% 65%,#0000)}
+.pick-wheel .scroller:before,.pick-wheel .scroller:after{content:'';display:block;height:112px}
+.pick-wheel i{display:block;height:56px;line-height:56px;text-align:center;font-size:26px;font-weight:600;color:var(--mute);position:relative;z-index:1}.pick-wheel i.on{font-size:40px;font-weight:800;color:var(--fg)}
+.pick-wheel:before{content:'';position:absolute;left:0;right:0;top:112px;height:56px;border-radius:18px;background:var(--lime)}
 .bmibar{position:relative;height:8px;margin:10px 0 4px;border-radius:8px;background:linear-gradient(90deg,#3d6bff,#1f9d55 30%,#e8c02e 48%,#d93f3f)}.bmibar i{position:absolute;top:-4px;width:6px;height:16px;margin-left:-3px;border-radius:4px;background:var(--fg);transition:left .3s var(--ease)}
-.days{display:grid;grid-template-columns:1fr 1fr;gap:8px}.days .opt{justify-content:center;padding:13px}
-#werr{color:#c0262d;margin:0}.load{grid-row:1/-1;align-self:center;text-align:center}
+.days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.days .opt{justify-content:center;padding:14px 0}.days .opt.on{background:var(--lime)}
+#werr{color:#c0262d;margin:0}#werr:empty{display:none}.wfoot{min-height:44px;display:grid}.load{grid-row:1/-1;align-self:center;display:grid;justify-items:center;gap:16px}
+.spin{width:56px;height:56px;border-radius:50%;border:6px solid var(--card);border-top-color:var(--blue);animation:spin .8s linear infinite}@keyframes spin{to{rotate:1turn}}
+.hero small{font-size:16px}#hasil .hero strong{font-weight:800}.stats b{font-size:14px}.stats>b{font-size:15px;margin-bottom:4px}.line2{gap:10px;padding:9px 0;border-top:1px solid #e3e8f4}.line2 b{text-align:right}
+.line2 b.tag{background:var(--t);border-radius:10px;padding:2px 8px}
+.head .ic,.chip .ic{width:14px;height:14px;vertical-align:-2px}.lvl-ring .ic{width:40px;height:40px}.tile i .ic{width:22px;height:22px;color:var(--blue)}.badge .ic,.tile.locked i .ic{color:var(--mute)}.tile i{display:grid;justify-items:center}
+.round .ic{width:22px;height:22px}
+.shade{position:fixed;inset:0;z-index:40;background:#12151c80;display:grid;align-items:end}.sheet{background:var(--bg);border-radius:28px 28px 0 0;padding:22px 16px calc(22px + env(safe-area-inset-bottom,0px));display:grid;gap:8px;text-align:center;animation:up .2s ease-out}@keyframes up{from{transform:translateY(30px);opacity:0}}
+button.out{background:#ffecec;color:#c0262d}
+#hasil .foot{position:sticky;bottom:0;background:var(--bg);padding:8px 0;margin:0}.pick-vr:after{left:64px}.wmain .num{margin-bottom:4px}
 .plan svg{width:100%;height:auto;margin-top:6px}.plan path{fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round}.plan circle{fill:var(--blue)}.plan strong{color:var(--fg)}
 </style>
 <main>
 <section id="intro">
-<div class="logo">🥗</div><h1>Healthy Life</h1><p>Teman makan sehat dan olahraga di rumah, dengan menu Indonesia.</p>
-<div class="card feat"><i>🍚</i><span><b>Catat makan</b>Kalau kebanyakan, jatah makan berikutnya disesuaikan</span></div>
-<div class="card feat"><i>🏋️</i><span><b>Latihan di rumah</b>Jadwal harian dengan contoh gerakan, tanpa alat khusus</span></div>
-<div class="card feat"><i>📈</i><span><b>Pantau hasil</b>Berat badan, kalori, dan streak</span></div>
+<div class="logo" data-ic="leaf"></div><h1>Healthy Life</h1><p>Teman makan sehat dan olahraga di rumah, dengan menu Indonesia.</p>
+<div class="card feat"><i data-ic="bowl"></i><span><b>Catat makan</b>Kalau kebanyakan, jatah makan berikutnya disesuaikan</span></div>
+<div class="card feat"><i data-ic="dumbbell"></i><span><b>Latihan di rumah</b>Jadwal harian dengan contoh gerakan, tanpa alat khusus</span></div>
+<div class="card feat"><i data-ic="chart"></i><span><b>Pantau hasil</b>Berat badan, kalori, dan streak</span></div>
 <button id="mulai">Mulai</button>
 </section>
 <section id="daftar" hidden></section>
@@ -214,12 +227,24 @@ nav{max-width:calc(100% - 16px)}@media(max-width:360px){main{padding-inline:12px
 </main>
 <nav hidden></nav>
 <script>
+// ikon garis 24x24, pengganti emoji
+const IC={leaf:'M5 19c0-9 6-14 15-14 0 10-5 15-14 14zM5 19l8-8',bowl:'M3 12h18a9 9 0 0 1-18 0zM8 21h8M9 8c-1-1 1-3 0-5M15 8c-1-1 1-3 0-5',dumbbell:'M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12',chart:'M4 20V11M10 20V4M16 20v-7M22 20H2',
+male:'M16 14a6 6 0 1 1-12 0 6 6 0 0 1 12 0zM14.5 9.5L20 4M15 4h5v5',female:'M18 9A6 6 0 1 1 6 9a6 6 0 0 1 12 0zM12 15v7M9 19h6',down:'M3 7l6 6 4-4 8 8M15 17h6v-6',up:'M3 17l6-6 4 4 8-8M15 7h6v6',eq:'M5 9h14M5 15h14',slow:'M9 6l6 6-6 6',fast:'M6 6l6 6-6 6M13 6l6 6-6 6',
+check:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM8 12l3 3 5-6',knee:'M9 3l2 7M11 16l-2 5M14.5 13a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',spine:'M12 3v18M8 6h8M7 10h10M7 14h10M8 18h8',heart:'M12 20s-8-5-8-11a4 4 0 0 1 8-2 4 4 0 0 1 8 2c0 6-8 11-8 11z',
+flame:'M12 21a6 6 0 0 0 6-6c0-5-6-7-5-12-4 2-7 6-6 10-1-1-2-2-2-3-2 6 1 11 7 11z',calendar:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',trophy:'M8 4h8v6a4 4 0 0 1-8 0zM8 6H4c0 4 2 5 4 5M16 6h4c0 4-2 5-4 5M12 14v6M8 20h8',medal:'M18 9A6 6 0 1 1 6 9a6 6 0 0 1 12 0zM9 14l-2 7 5-3 5 3-2-7',
+utensils:'M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-3 2-4 6-3 10h3',book:'M12 6c-3-2-6-2-9-1v13c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v13',drop:'M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z',target:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0zM12 12h.01',
+crown:'M3 7l4 4 5-7 5 7 4-4-2 12H5z',pencil:'M4 20l1-5L16 4l4 4L9 19zM14 6l4 4',bolt:'M13 2L4 14h7l-1 8 9-12h-7z',lock:'M5 11h14v10H5zM8 11V8a4 4 0 0 1 8 0v3',camera:'M3 8h4l2-3h6l2 3h4v12H3zM16 13a4 4 0 1 1-8 0 4 4 0 0 1 8 0z',x:'M6 6l12 12M18 6L6 18',user:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM4 21a8 8 0 0 1 16 0',back:'M15 5l-7 7 7 7'};
+const ico=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
+const lv=(n,of)=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${Array.from({length:of},(_,i)=>`<path d="M${12-(of-1)*2.2+i*4.4} 20v-${4+i*12/(of-1)}" opacity="${i<n?1:.22}"/>`).join('')}</svg>`;
+document.querySelectorAll('[data-ic]').forEach(x=>x.innerHTML=ico(x.dataset.ic));
 function calc(d){
   const m=d.sex==='m', bmi=d.w/(d.h/100)**2;
   const bmr=10*d.w+6.25*d.h-5*d.age+(m?5:-161), tdee=bmr*d.act;
   const L=Math.log10;
-  const bf=m?495/(1.0324-.19077*L(d.waist-d.neck)+.15456*L(d.h))-450
+  let bf=m?495/(1.0324-.19077*L(d.waist-d.neck)+.15456*L(d.h))-450
             :495/(1.29579-.35004*L(d.waist+d.hip-d.neck)+.221*L(d.h))-450;
+  // tanpa pita ukur, atau hasil ukur mustahil: perkiraan dari IMT (Deurenberg)
+  const est=!!d.est||!(bf>=(m?5:12)&&bf<=60);if(est)bf=1.2*bmi+.23*d.age-(m?10.8:0)-5.4;
   const adj=bmi<18.5&&d.goal<0?0:d.goal;               // berat kurang: tanpa defisit
   const floor=Math.max(bmr,m?1500:1200);               // batas bawah aman
   const target=Math.round(Math.max(tdee+adj,floor)/10)*10;
@@ -228,20 +253,16 @@ function calc(d){
   const kat=['Sangat rendah','Atlet','Fitness','Rata-rata','Obesitas'][c.filter(x=>bf>=x).length];
   const imtTone=bmi<18.5?'blue':bmi<=25?'green':bmi<=27?'orange':'red';
   const bfTone=bf<c[0]?'blue':bf<c[3]?'green':'orange';
-  return {imtTone,bfTone,bmi,bmr,tdee,bf,target,w:d.w,imt,kat,held:adj!==d.goal,capped:adj<0&&target>tdee+adj+10};
+  return {est,imtTone,bfTone,bmi,bmr,tdee,bf,target,w:d.w,imt,kat,held:adj!==d.goal,capped:adj<0&&target>tdee+adj+10};
 }
 const $=id=>document.getElementById(id), n=(x,k=0)=>x.toLocaleString('id-ID',{maximumFractionDigits:k});
 const meals=[['Sarapan',.25],['Makan siang',.35],['Makan malam',.3],['Camilan',.1]];
 const LIM={age:[18,80],h:[130,220],w:[35,200],neck:[20,60],waist:[50,180],hip:[60,200]};
 const NAMA={age:'Usia',h:'Tinggi',w:'Berat',neck:'Lingkar leher',waist:'Lingkar perut',hip:'Lingkar pinggul'};
 const tabs=[['Beranda','<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['Catat','<path d="M12 5v14M5 12h14"/>'],['Statistik','<path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/>'],['Latihan','<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>'],['Akun','<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>']];
-let R;
-// arah geser mengikuti posisi: tujuan di kanan masuk dari kanan, di kiri masuk dari kiri
-const ORDER={data:-2,hasil:-1,home:0,stat:1,catat:2,intro:-4,daftar:-3,latih:3,akun:4};let POS=-2;
-const slideDir=d=>document.documentElement.style.setProperty('--dx',Math.sign(d)*56+'px');
-function show(id,pos=ORDER[id]){stopPlay();if(id==='data')wizStart();slideDir(pos-POS);POS=pos;$(id).hidden=true;void $(id).offsetWidth;for(const s of ['intro','daftar','data','hasil','home','akun','catat','stat','latih','play'])$(s).hidden=s!==id;document.querySelector('nav').hidden=!['home','akun','catat','stat','latih'].includes(id);scrollTo(0,0)}
-function run(f){const t0=performance.now();f(0);(function step(t){const k=Math.min(1,Math.max(0,(t-t0)/1200));f(1-(1-k)**3);if(k<1)requestAnimationFrame(step)})(t0)}
-const countBf=()=>run(k=>$('bf').textContent=(R.bf*k).toLocaleString('id-ID',{minimumFractionDigits:1,maximumFractionDigits:1})+'%');
+let R,EST=false;
+function show(id){stopPlay();for(const s of ['intro','daftar','data','hasil','home','akun','catat','stat','latih','play'])$(s).hidden=s!==id;document.querySelector('nav').hidden=!['home','akun','catat','stat','latih'].includes(id);scrollTo(0,0);if(id==='data')wizStart()}
+function run(f){const t0=performance.now();f(0);(function step(t){const k=Math.min(1,Math.max(0,(t-t0)/600));f(1-(1-k)**3);if(k<1)requestAnimationFrame(step)})(t0)}
 function count(){const ring=document.querySelector('.ring'),el=ring.querySelector('b'),left=R.target-total(todayLog()).k;
   ring.querySelector('span').textContent=left<0?'kkal lebih':'kkal tersisa';
   run(k=>{el.textContent=n(Math.abs(left)*k);ring.style.background=`conic-gradient(var(--lime) ${k*Math.max(0,left)/R.target*100}%,#ffffff33 0)`})}
@@ -261,7 +282,7 @@ const ART={Sarapan:svg(bowl+'<ellipse cx="24" cy="24" rx="18" ry="7" fill="#fff3
 ['Makan malam']:svg(bowl+'<ellipse cx="24" cy="24" rx="18" ry="7" fill="#f6c94c"/><ellipse cx="18" cy="23" rx="5" ry="3" fill="#fff"/><circle cx="18" cy="23" r="1.6" fill="#f59f00"/><path d="M26 22l8-2 1 5-7 1z" fill="#e8b98a"/><path d="M22 27l5-1M30 27l4-2" stroke="#4caf50" stroke-width="2" stroke-linecap="round"/>'),
 Camilan:svg('<path d="M5 20c2 16 14 23 30 16-10 0-18-7-20-18z" fill="#ffd43b"/><circle cx="31" cy="22" r="12" fill="#ff6b6b"/><path d="M31 11c0-4 2-6 5-7" fill="none" stroke="#7a4a24" stroke-width="2" stroke-linecap="round"/><path d="M33 9c2-4 7-4 9-2-2 4-6 5-9 2z" fill="#6cbf4a"/>')};
 let span=7;
-function openStat(){slideDir(1-POS);$('stat').classList.remove('still');drawStat();[...document.querySelector('nav').children].forEach((b,k)=>b.classList.toggle('on',k===2));show('stat',1)}
+function openStat(){$('stat').classList.remove('still');drawStat();[...document.querySelector('nav').children].forEach((b,k)=>b.classList.toggle('on',k===2));show('stat')}
 function drawStat(keep){
   const now=Date.now(), empty=!Object.values(LOG).some(a=>a.length), g=R.target;
   // tanpa catatan sama sekali: tampilkan contoh, diberi label
@@ -299,7 +320,7 @@ let avg=0,turn=0;
 const keepBB=(b,t)=>{keep('bb',b);keep('bbt',t||0)};
 function bbCard(){const b=load('bb',{}),t=load('bbt',0),ks=Object.keys(b).sort((x,y)=>new Date(x.replace(/-/g,'/'))-new Date(y.replace(/-/g,'/'))).slice(-30),v=ks.map(k=>b[k]),now=v.at(-1)??R.w;
   const all=[...v,...(t?[t]:[])],lo=Math.min(...all)-1,hi=Math.max(...all)+1,Y=x=>70-(x-lo)/(hi-lo)*60,X=i=>v.length>1?8+i*284/(v.length-1):150, diff=v.length>1?now-v[0]:0;
-  return`<div class="card"><b>Berat badan</b><div class="row"><span><strong>${n(now||0,1)}</strong> kg${diff?` (${diff>0?'+':''}${n(diff,1)} kg)`:''}</span><span>${t?(Math.abs(now-t)<.1?'Target tercapai 🎉':`${n(Math.abs(now-t),1)} kg lagi ke ${n(t,1)}`):'Belum ada target'}</span></div>
+  return`<div class="card"><b>Berat badan</b><div class="row"><span><strong>${n(now||0,1)}</strong> kg${diff?` (${diff>0?'+':''}${n(diff,1)} kg)`:''}</span><span>${t?(Math.abs(now-t)<.1?'Target tercapai':`${n(Math.abs(now-t),1)} kg lagi ke ${n(t,1)}`):'Belum ada target'}</span></div>
   ${v.length?`<svg class="bbg" viewBox="0 0 300 80" role="img" aria-label="Grafik berat badan">${t?`<path d="M0 ${Y(t)}H300" stroke="#aab4cc" stroke-dasharray="4 4"/>`:''}<polyline points="${v.map((x,i)=>X(i)+','+Y(x)).join(' ')}"/>${v.map((x,i)=>`<circle cx="${X(i)}" cy="${Y(x)}" r="3.5"/>`).join('')}</svg>`:'<p>Catat beratmu seminggu sekali untuk melihat grafiknya.</p>'}
   <form id="bbf" class="two"><label>Berat hari ini<input id="bbw" type="number" step="0.1" required></label><label>Target (kg)<input id="bbt" type="number" step="0.1" value="${t||''}"></label><button>Simpan berat</button></form></div>`}
 const today=new Date().toDateString();
@@ -322,7 +343,7 @@ function stats(){const at=k=>{const[y,m,d]=k.split('-').map(Number);return Date.
   let level=1;while(xp>=xpFor(level+1))level++;
   let full=false;try{full=!!localStorage.getItem('full8')}catch{}
   const pas=keys.some(k=>{const t=total(LOG[k]).k;return t>=R.target*.9&&t<=R.target*1.05});
-  const badges=[['📝','Catatan Pertama','Catat 1 makanan',trx>=1],['🔥','Mulai Panas','Streak 3 hari',best>=3],['☄️','Seminggu Penuh','Streak 7 hari',best>=7],['⚡','Sebulan','Streak 30 hari',best>=30],['📅','Rajin','10 hari aktif',days.length>=10],['🗓️','Langganan','50 hari aktif',days.length>=50],['🏅','Veteran','100 hari aktif',days.length>=100],['🍽️','50 Catatan','50 makanan',trx>=50],['📚','Buku Tebal','200 makanan',trx>=200],['💧','Cukup Minum','8 gelas sehari',full||water>=8],['🎯','Tepat Target','Sehari pas target',pas],['👑','Juara','Capai level 5',level>=5]];
+  const badges=[['pencil','Catatan Pertama','Catat 1 makanan',trx>=1],['flame','Mulai Panas','Streak 3 hari',best>=3],['flame','Seminggu Penuh','Streak 7 hari',best>=7],['bolt','Sebulan','Streak 30 hari',best>=30],['calendar','Rajin','10 hari aktif',days.length>=10],['calendar','Langganan','50 hari aktif',days.length>=50],['medal','Veteran','100 hari aktif',days.length>=100],['utensils','50 Catatan','50 makanan',trx>=50],['book','Buku Tebal','200 makanan',trx>=200],['drop','Cukup Minum','8 gelas sehari',full||water>=8],['target','Tepat Target','Sehari pas target',pas],['crown','Juara','Capai level 5',level>=5]];
   return{days:days.length,trx,cur,best,xp,level,badges,title:TITLES[Math.min(level,TITLES.length)-1]}}
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(el.t);el.t=setTimeout(()=>el.classList.remove('show'),2600)}
 let pick=0,cart=[];
@@ -356,7 +377,7 @@ function drawCatat(){
   $('catat').innerHTML=`<h1>Catat makan</h1>
   <div class="chips" style="--i:${pick}">${meals.map(([a],i)=>`<button class="${i===pick?'on':''}" data-m="${i}"><span>${a.replace('Makan ','').replace(/^./,c=>c.toUpperCase())}</span></button>`).join('')}</div>
   <div class="meter"><div class="row"><span id="jn"></span><span id="jq"></span></div><strong id="sum"></strong><div class="bar"><i id="fill"></i></div></div>
-  <div class="find"><label><input id="q" placeholder="Cari makanan" aria-label="Cari makanan"></label><label class="scanbtn" aria-label="Scan foto makanan">📷<input id="photo" type="file" accept="image/*" hidden></label></div>
+  <div class="find"><label><input id="q" placeholder="Cari makanan" aria-label="Cari makanan"></label><label class="scanbtn" aria-label="Scan foto makanan">${ico('camera')}<input id="photo" type="file" accept="image/*" hidden></label></div>
   <div id="logged"></div>
   <div id="scan"></div>
   <div class="cats">${CATS.map(([c],i)=>`<button class="${i===cat?'on':''}" data-c="${i}">${c}</button>`).join('')}</div>
@@ -390,7 +411,7 @@ function drawCatat(){
     if($('save'))$('save').onclick=save};
   const save=()=>{const before=stats(),k=key();LOG[k]=[...todayLog(),...cart.map(i=>[...FOOD[i],pick])];cart=[];try{localStorage.setItem('log',JSON.stringify(LOG))}catch{}
     const after=stats(),eaten=total(todayLog().filter(x=>x[6]===pick)).k,over=Math.round(eaten-R.target*meals[pick][1]);
-    tab(0);toast(after.level>before.level?`Naik ke level ${after.level}: ${after.title}`:over>0?`Lebih ${n(over)} kkal. Jatah berikutnya disesuaikan.`:after.cur>before.cur?`Streak ${after.cur} hari 🔥`:'Tersimpan')};
+    tab(0);toast(after.level>before.level?`Naik ke level ${after.level}: ${after.title}`:over>0?`Lebih ${n(over)} kkal. Jatah berikutnya disesuaikan.`:after.cur>before.cur?`Streak ${after.cur} hari`:'Tersimpan')};
   $('q').oninput=()=>{$('foods').classList.remove('still');list()};meal();list();
   $('ownf').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),clean=x=>x.replace(/[<>&"'`]/g,'').trim();
     if(!clean(v.nama))return;const f=[clean(v.nama),clean(v.porsi)||'1 porsi',+v.k,+v.m0,+v.m1,+v.m2];
@@ -415,16 +436,16 @@ function setWater(v){water=v;$('wn').textContent=`${v} dari 8 gelas`;document.qu
 const REM=[['Sarapan','07:00'],['Makan siang','12:00'],['Makan malam','18:30'],['Latihan','']];
 function calURL(name,time){const d=new Date(),p=x=>String(x).padStart(2,'0'),day=`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}`,[h,m]=time.split(':').map(Number),end=Math.min(h*60+m+15,1439);
   const rule=name==='Latihan'?'FREQ=WEEKLY;BYDAY='+PL.days.map((f,i)=>f==='R'?'':['MO','TU','WE','TH','FR','SA','SU'][i]).filter(Boolean).join(','):'FREQ=DAILY';
-  return'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:name==='Latihan'?'Waktunya latihan 💪':`Catat ${name.toLowerCase()} 🍽️`,dates:`${day}T${p(h)}${p(m)}00/${day}T${p(end/60|0)}${p(end%60)}00`,ctz:Intl.DateTimeFormat().resolvedOptions().timeZone,recur:'RRULE:'+rule})}
+  return'https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:name==='Latihan'?'Waktunya latihan':`Catat ${name.toLowerCase()}`,dates:`${day}T${p(h)}${p(m)}00/${day}T${p(end/60|0)}${p(end%60)}00`,ctz:Intl.DateTimeFormat().resolvedOptions().timeZone,recur:'RRULE:'+rule})}
 const remind=()=>REM.map(([name,def])=>{const t=load('jam',{})[name]||def||PL.time;return`<div class="card row rem"><span><b>${name}</b><input type="time" data-r="${name}" value="${t}" aria-label="Jam ${name}"></span><a href="${calURL(name,t)}" target="_blank" rel="noopener">+ Calendar</a></div>`}).join('');
 function openAkun(){
   const st=stats(),a=xpFor(st.level),b=xpFor(st.level+1),pct=(st.xp-a)/(b-a)*100,got=st.badges.filter(x=>x[3]).length;
   const tile=(ic,v,l)=>`<div class="card tile"><i>${ic}</i><b>${v}</b>${l}</div>`;
-  $('akun').innerHTML=`<div class="row"><h1>Akun</h1><button class="round" id="close" aria-label="Kembali">✕</button></div>
-  <div class="lvl"><div class="lvl-ring"><div>🙂</div><span>Level ${st.level}</span></div><h2>${st.title}</h2><b>${st.xp} / ${b} XP</b><div class="track"><i style="width:${pct}%"></i></div><p>10 XP tiap hari mencatat, +50 XP tiap 7 hari beruntun. Bolong 1 hari tidak memutus streak.</p></div>
-  <div class="grid3">${tile('🔥',st.cur,'Streak')}${tile('📈',st.best,'Terpanjang')}${tile('🏆',st.xp,'Total XP')}${tile('📅',st.days,'Hari aktif')}${tile('🍽️',st.trx,'Makanan')}${tile('🏅',got,'Lencana')}</div>
+  $('akun').innerHTML=`<div class="row"><h1>Akun</h1><button class="round" id="close" aria-label="Kembali">${ico('x')}</button></div>
+  <div class="lvl"><div class="lvl-ring"><div>${ico('user')}</div><span>Level ${st.level}</span></div><h2>${st.title}</h2><b>${st.xp} / ${b} XP</b><div class="track"><i style="width:${pct}%"></i></div><p>10 XP tiap hari mencatat, +50 XP tiap 7 hari beruntun. Bolong 1 hari tidak memutus streak.</p></div>
+  <div class="grid3">${tile(ico('flame'),st.cur,'Streak')}${tile(ico('chart'),st.best,'Terpanjang')}${tile(ico('trophy'),st.xp,'Total XP')}${tile(ico('calendar'),st.days,'Hari aktif')}${tile(ico('utensils'),st.trx,'Makanan')}${tile(ico('medal'),got,'Lencana')}</div>
   <div class="row"><h2>Pencapaian</h2><span>${got}/${st.badges.length}</span></div>
-  <div class="grid3">${st.badges.map(([ic,t,d,ok])=>`<div class="card tile ${ok?'':'locked'}"><i>${ok?ic:'🔒'}</i><strong>${t}</strong>${d}</div>`).join('')}</div>
+  <div class="grid3">${st.badges.map(([ic,t,d,ok])=>`<div class="card tile ${ok?'':'locked'}"><i>${ico(ok?ic:'lock')}</i><strong>${t}</strong>${d}</div>`).join('')}</div>
   <h2>Pengaturan</h2><button class="ghost" id="edit">Ubah data diri</button><h2>Pengingat</h2><p>Atur jamnya, lalu tambahkan ke Google Calendar. Ketuk Simpan di sana.</p>${remind()}<button class="ghost" id="backup">Salin cadangan data</button><details class="card"><summary>Pulihkan cadangan</summary><textarea id="rs" rows="4" aria-label="Tempel teks cadangan" placeholder="Tempel teks cadangan di sini"></textarea><button id="restore">Pulihkan</button></details><button class="ghost" id="reset">Hapus semua data</button>`;
   $('akun').querySelectorAll('[data-r]').forEach(i=>i.onchange=()=>{if(!i.value)return;const t={...load('jam',{}),[i.dataset.r]:i.value};keep('jam',t);i.closest('.rem').querySelector('a').href=calURL(i.dataset.r,i.value)});
   const KEYS=['jam','cm','log','air','plan','ex','mine','bb','bbt','full8'];
@@ -438,15 +459,16 @@ function openAkun(){
   [...document.querySelector('nav').children].forEach((b,k)=>b.classList.toggle('on',k===4));show('akun');
 }
 function render(){
-  $('hasil').innerHTML=`<div><h1>Hasil analisismu</h1><p>Estimasi, bukan diagnosis medis</p></div>
-  <div class="hero tone ${R.bfTone}">Lemak tubuh, metode US Navy<strong id="bf">0%</strong>Kategori: ${R.kat}</div>
-  <div class="two"><div class="card tone ${R.imtTone}">IMT (Kemenkes)<b>${n(R.bmi,1)} · ${R.imt}</b></div><div class="card">BMR (Mifflin-St Jeor)<b>${n(R.bmr)} kkal</b></div><div class="card">Kebutuhan harian<b>${n(R.tdee)} kkal</b></div><div class="card">Target harian<b>${n(R.target)} kkal</b></div></div>
+  const baris=(a,b,c='')=>`<div class="row line2"><span>${a}</span><b class="${c}">${b}</b></div>`;
+  $('hasil').innerHTML=`<div><h1>Rencanamu siap</h1><p>Estimasi, bukan diagnosis medis</p></div>
+  <div class="hero">Target makan harian<strong>${n(R.target)} <small>kkal</small></strong></div>
+  <div class="card stats"><b>Kondisi tubuhmu</b>${baris(R.est?'Lemak tubuh (perkiraan dari IMT)':'Lemak tubuh (US Navy)',`${n(R.bf,1)}% · ${R.kat}`)}${baris('IMT (Kemenkes)',`${n(R.bmi,1)} · ${R.imt}`,'tag '+R.imtTone)}${baris('Kalori dasar (BMR)',`${n(R.bmr)} kkal`)}${baris('Kebutuhan harian',`${n(R.tdee)} kkal`)}</div>
   ${R.held?'<p>IMT-mu di bawah normal, jadi target tidak dikurangi. Sebaiknya konsultasi ke ahli gizi.</p>':''}
-  ${R.imtTone!=='blue'&&R.imtTone!=='green'&&R.bfTone==='green'?'<p>IMT tinggi tapi lemak tubuh normal. Ini bisa terjadi pada tubuh berotot. Kalau bukan, ukur ulang lingkar leher dan perut.</p>':''}
+  ${!R.est&&R.imtTone!=='blue'&&R.imtTone!=='green'&&R.bfTone==='green'?'<p>IMT tinggi tapi lemak tubuh normal. Ini bisa terjadi pada tubuh berotot. Kalau bukan, ukur ulang lingkar leher dan perut.</p>':''}
   ${R.capped?'<p>Pengurangan dibatasi supaya target tidak turun di bawah batas aman.</p>':''}
-  <button id="go">Mulai</button><button class="ghost" id="back">Ubah data</button>`;
+  <div class="foot"><button id="go">Mulai</button><button class="link" id="back">Ubah data</button></div>`;
   const g=R.target, t=total(todayLog()), st=stats();
-  $('home').innerHTML=`<div class="row"><div><h1>Halo</h1><p>${new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})}</p></div><span class="head"><button class="chip" id="lvl">Lv ${st.level}${st.cur?` · 🔥${st.cur}`:''}</button></span></div>
+  $('home').innerHTML=`<div class="row"><div><h1>Halo</h1><p>${new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})}</p></div><span class="head"><button class="chip" id="lvl">Lv ${st.level}${st.cur?` · ${ico('flame')}${st.cur}`:''}</button></span></div>
   <div class="kcal"><div class="ring"><div><b>${n(g)}</b><span>kkal tersisa</span></div></div>
   <div class="three">${[['Karbo',t.c,g*.5/4],['Protein',t.p,g*.2/4],['Lemak',t.f,g*.3/9]].map(([k,a,v])=>`<span>${k}<b>${n(a)}<small>/${n(v)} g</small></b><i class="bar"><i style="width:${Math.min(100,a/v*100)}%"></i></i></span>`).join('')}</div></div>
   <div class="bento">
@@ -557,7 +579,7 @@ function play(f){
     else moves.forEach(m=>{const[s,v,u]=dose(f,m);for(let i=0;i<s;i++)q.push({k:low(m),[u==='detik'?'sec':'reps']:v,tag:`Set ${i+1}/${s}`,rest:60})});
     delete q[q.length-1].rest;q.push({k:'stretch',sec:180,tag:'Pendinginan'})}
   let i=0;
-  const finish=()=>{stopPlay();const[min,kc]=burn(f);EX[key()]={f,min,kcal:kc};savePL();openLatih();toast(`Latihan selesai 💪${kc?` sekitar ${n(kc)} kkal`:''}`)};
+  const finish=()=>{stopPlay();const[min,kc]=burn(f);EX[key()]={f,min,kcal:kc};savePL();openLatih();toast(`Latihan selesai${kc?` sekitar ${n(kc)} kkal`:''}`)};
   const next=()=>{stopPlay();const s=q[i];if(s.rest&&!s.rested){s.rested=true;return screen({k:q[i+1].k,sec:s.rest,tag:'Istirahat',rest:true})}i++;i<q.length?screen(q[i]):finish()};
   const screen=s=>{stopPlay();let left=s.sec,end=Date.now()+left*1000,paused=false;
     const clock=()=>`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
@@ -588,79 +610,99 @@ const enhance=root=>root.querySelectorAll('select').forEach(sel=>{
 // ===== Onboarding: satu pertanyaan per layar. Jawaban ditulis ke form lama, hitungannya tetap satu tempat =====
 let W={},wi=0,wt=0;
 const WDEF={age:22,h:165,w:65,neck:36,waist:80,hip:95};
-function wizStart(){clearInterval(wt);const d=load('cm',null)||{};
-  W={sex:d.sex,goal:d.goal,act:d.act,t:load('bbt',0)||0,sakit:null,lvl:load('cm',null)?PL.lvl||0:null,days:PL.days.map(x=>x!=='R')};
-  for(const k in WDEF)W[k]=+d[k]||WDEF[k];wi=0;wizDraw()}
-const steps=()=>['sex','goal','age','h','w',...(W.goal<0||W.goal>0?['t']:[]),...(W.goal<0?['pace']:[]),'neck','waist',...(W.sex==='f'?['hip']:[]),'act','sakit','lvl','days'];
+function wizStart(){clearTimeout(wt);const d=load('cm',null)||{};
+  W={sex:d.sex,goal:d.goal,act:d.act,est:!!d.est,t:load('bbt',0)||0,sakit:null,lvl:load('cm',null)?PL.lvl||0:null,days:PL.days.map(x=>x!=='R'),baru:!d.sex};
+  for(const k in WDEF)W[k]=Math.round(+d[k]||WDEF[k]);wi=0;wizDraw()}
+const steps=()=>['sex','goal','age','h','w',...(W.goal?['t']:[]),...(W.goal<0?['pace']:[]),'neck',...(W.est?[]:['waist',...(W.sex==='f'?['hip']:[])]),'act','sakit','lvl','days'];
 const PICK={
-  sex:['Jenis kelaminmu?','Dipakai untuk rumus lemak tubuh',[['m','👨','Laki-laki'],['f','👩','Perempuan']]],
-  goal:['Apa tujuanmu?','Rencana makan dan latihan mengikuti ini',[[-500,'🔥','Turunkan berat badan'],[0,'⚖️','Jaga berat badan'],[300,'💪','Naikkan berat dan otot']]],
-  pace:['Secepat apa?','Lebih cepat berarti makan lebih sedikit',[[-300,'🐢','Stabil dan bertahap'],[-500,'🚀','Lebih cepat']]],
-  act:['Seaktif apa harimu?','Di luar latihan dari app ini',[[1.2,'🪑','Banyak duduk'],[1.375,'🚶','Olahraga ringan 1–3 hari'],[1.55,'🏃','Olahraga 3–5 hari'],[1.725,'🚴','Olahraga 6–7 hari'],[1.9,'🏗️','Kerja fisik berat']]],
-  sakit:['Ada keluhan atau cedera?','Supaya latihannya aman',[['ok','✅','Tidak ada'],['knee','🦵','Lutut'],['back','🔙','Punggung, bahu, atau pergelangan'],['heart','❤️','Jantung, tekanan darah, atau sering pingsan']]],
-  lvl:['Tingkat kebugaranmu?','Menentukan jumlah set',[[0,'🌱','Pemula'],[1,'🌿','Menengah'],[2,'🌳','Lanjutan']]]};
-const RULE={age:['Usiamu?','tahun',''],h:['Tinggi badanmu?','cm',''],w:['Berat badanmu sekarang?','kg',''],t:['Target berat badanmu?','kg',''],
+  sex:['Jenis kelaminmu?','Dipakai untuk rumus lemak tubuh',[['m',ico('male'),'Laki-laki'],['f',ico('female'),'Perempuan']]],
+  goal:['Apa tujuanmu?','Rencana makan dan latihan mengikuti ini',[[-500,ico('down'),'Turunkan berat badan'],[0,ico('eq'),'Jaga berat badan'],[300,ico('up'),'Naikkan berat dan otot']]],
+  pace:['Secepat apa?','Lebih cepat berarti makan lebih sedikit',[[-300,ico('slow'),'Stabil dan bertahap'],[-500,ico('fast'),'Lebih cepat']]],
+  act:['Seaktif apa harimu?','Di luar latihan dari app ini',[[1.2,lv(1,5),'Banyak duduk'],[1.375,lv(2,5),'Olahraga ringan 1–3 hari'],[1.55,lv(3,5),'Olahraga 3–5 hari'],[1.725,lv(4,5),'Olahraga 6–7 hari'],[1.9,lv(5,5),'Kerja fisik berat']]],
+  sakit:['Ada keluhan atau cedera?','Supaya latihannya aman',[['ok',ico('check'),'Tidak ada'],['knee',ico('knee'),'Lutut'],['back',ico('spine'),'Punggung, bahu, atau pergelangan'],['heart',ico('heart'),'Jantung, tekanan darah, atau sering pingsan']]],
+  lvl:['Tingkat kebugaranmu?','Menentukan jumlah set',[[0,lv(1,3),'Pemula'],[1,lv(2,3),'Menengah'],[2,lv(3,3),'Lanjutan']]]};
+const RULE={age:['Berapa usiamu?','tahun','Geser ke atas atau bawah'],h:['Berapa tinggimu?','cm','Geser penggarisnya'],w:['Berat badanmu sekarang?','kg','Geser ke kiri atau kanan'],t:['Target berat badanmu?','kg','Geser ke kiri atau kanan'],
   neck:['Lingkar leher?','cm','Ukur tepat di bawah jakun, pita tidak menekan'],waist:['Lingkar perut?','cm','Ukur setinggi pusar, badan rileks'],hip:['Lingkar pinggul?','cm','Ukur di bagian bokong paling lebar']};
-function bmiInfo(){const b=W.w/(W.h/100)**2,[txt,col]=b<18.5?['Kurang','#3d6bff']:b<23?['Normal','#1f9d55']:b<25?['Berlebih','#e8862e']:['Obesitas','#d93f3f'];
-  return`<b>IMT ${n(b,1)} · <span style="color:${col}">${txt}</span></b><div class="bmibar"><i style="left:${Math.max(0,Math.min(100,(b-15)/20*100))}%"></i></div>`}
+function bmiInfo(){const b=W.w/(W.h/100)**2,[txt,col]=b<18.5?['Kurang','#3d6bff']:b<=25?['Normal','#1f9d55']:b<=27?['Gemuk ringan','#c96a12']:['Obesitas','#d93f3f'];
+  return`<span class="row">IMT kamu<b style="color:${col}">${n(b,1)} · ${txt}</b></span><div class="bmibar"><i style="left:${Math.max(0,Math.min(100,(b-15)/20*100))}%"></i></div>`}
 function goalInfo(){const p=(W.t-W.w)/W.w*100,b=W.t/(W.h/100)**2;
-  if(b<18.5)return'<b>Target ini di bawah berat sehat</b>Coba naikkan sedikit.';
-  if(W.goal<0&&p>=0||W.goal>0&&p<=0)return`<b>Target belum searah</b>Pilih angka di ${W.goal<0?'bawah':'atas'} beratmu sekarang.`;
-  return`<b>${Math.abs(p)<=12?'👍 Target yang wajar':'💪 Target menantang'}</b>${p<0?'Turun':'Naik'} ${n(Math.abs(p),1)}% dari berat sekarang.`}
-function wizDraw(dir=1){
+  if(b<18.5)return'<b>Di bawah berat sehat</b>Coba naikkan targetnya.';
+  if(W.goal<0&&p>=0||W.goal>0&&p<=0)return`<b>Target belum searah</b>Geser ke angka di ${W.goal<0?'bawah':'atas'} beratmu sekarang.`;
+  return`<b>${Math.abs(p)<=12?'Target yang wajar':'Target menantang'}</b>${p<0?'Turun':'Naik'} ${n(Math.abs(p),1)}% dari berat sekarang.`}
+// penggeser: scroll bawaan HP (ada momentum dan snap); nilai dibaca dari posisi gulir
+const PX={age:56,h:12};
+function picker(k){const[a,b]=k==='t'?LIM.w:LIM[k],mode=k==='age'?'wheel':k==='h'?'vr':'hr';
+  const v=Array.from({length:b-a+1},(_,i)=>mode==='hr'?a+i:b-i);if(k==='age')v.reverse();
+  return`<div class="pick-${mode}"><div class="scroller" id="sc" tabindex="0" role="slider" aria-label="${RULE[k][0]}" aria-valuemin="${a}" aria-valuemax="${b}">${v.map(x=>`<i class="${x%10?x%5?'':'mid':'big'}" data-x="${x}">${k==='age'||!(x%10)?x:''}</i>`).join('')}</div></div>`}
+function bindPicker(k,set){const sc=$('sc'),px=PX[k]||12,x=k!=='age'&&k!=='h',[a,b]=k==='t'?LIM.w:LIM[k];
+  const toPos=v=>(k==='h'?b-v:v-a)*px, val=()=>{const i=Math.round((x?sc.scrollLeft:sc.scrollTop)/px);return Math.max(a,Math.min(b,k==='h'?b-i:a+i))};
+  sc[x?'scrollLeft':'scrollTop']=toPos(W[k]);
+  const show=v=>{W[k]=v;if($('wv'))$('wv').textContent=v;sc.setAttribute('aria-valuenow',v);if(k==='age')sc.querySelectorAll('i').forEach(e=>e.classList.toggle('on',+e.dataset.x===v));set()};
+  show(W[k]);sc.onscroll=()=>{const v=val();if(v!==W[k])show(v)};
+  sc.onkeydown=e=>{const d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(!d)return;e.preventDefault();const v=Math.max(a,Math.min(b,W[k]+d));sc[x?'scrollLeft':'scrollTop']=toPos(v);show(v)};
+  // mouse (laptop): tarik seperti di layar sentuh
+  sc.onpointerdown=e=>{if(e.pointerType!=='mouse')return;let last=x?e.clientX:e.clientY;sc.setPointerCapture(e.pointerId);sc.style.scrollSnapType='none';
+    sc.onpointermove=m=>{const now=x?m.clientX:m.clientY;sc[x?'scrollLeft':'scrollTop']-=now-last;last=now};
+    sc.onpointerup=()=>{sc.onpointermove=null;sc.style.scrollSnapType='';sc[x?'scrollLeft':'scrollTop']=toPos(val())}}}
+// titik awal lingkar tubuh ditaksir dari IMT, supaya tidak mulai dari angka yang jauh
+function tebak(k){if(!W.baru||W['_'+k])return;W['_'+k]=1;const b=W.w/(W.h/100)**2,m=W.sex==='m';
+  W[k]=Math.round(k==='neck'?(m?.5*b+27:.4*b+24):k==='waist'?(m?2.2*b+32:2*b+30):1.8*b+57)}
+function wizDraw(){
   const S=steps(),k=S[wi],P=PICK[k],R_=RULE[k];
   if(k==='t'&&(!W.t||(W.goal<0)!==(W.t<W.w)))W.t=Math.round(W.w+(W.goal<0?-5:4));
-  const [a,b]=k==='t'?LIM.w:R_?LIM[k]:[0,0];
-  $('wiz').innerHTML=`<div class="wtop"><button type="button" class="wback" aria-label="Kembali">‹</button><div class="track"><i style="width:${(wi+1)/S.length*100}%;animation:none"></i></div></div>
-  <div class="wbody" style="--dx:${dir*40}px"><h1>${P?P[0]:R_?R_[0]:'Latihan hari apa saja?'}</h1><p>${P?P[1]:R_?R_[2]:'Hari lain jadi hari istirahat'}</p>
-  ${P?P[2].map(([v,e,t])=>`<button type="button" class="opt${W[k]===v||(k==='goal'&&v<0&&W.goal<0)||(k==='pace'&&W.goal===v)?' on':''}" data-v="${v}"><i>${e}</i>${t}</button>`).join('')
-  :R_?`<div class="num"><span id="wv">${W[k]}</span><small> ${R_[1]}</small></div>
-    <div class="row pm"><button type="button" data-d="-1" aria-label="Kurangi">−</button><input type="range" id="wr" min="${a}" max="${b}" value="${W[k]}" aria-label="${R_[0]}"><button type="button" data-d="1" aria-label="Tambah">+</button></div>
-    ${k==='w'||k==='t'?'<div class="card" id="wi"></div>':''}`
-  :`<div class="days">${PANJANG.map((d,i)=>`<button type="button" class="opt${W.days[i]?' on':''}" data-day="${i}">${d}</button>`).join('')}</div>
-    <label>Jam latihan<input type="time" id="wjam" value="${PL.time}"></label>`}
+  if(k==='neck'||k==='waist'||k==='hip')tebak(k);
+  $('wiz').innerHTML=`<div class="wtop"><button type="button" class="wback" aria-label="Kembali">${ico('back')}</button><div class="track"><i style="width:${(wi+1)/S.length*100}%"></i></div><span>${wi+1}/${S.length}</span></div>
+  <div class="wbody"><div class="whead"><h1>${P?P[0]:R_?R_[0]:'Latihan hari apa saja?'}</h1><p>${P?P[1]:R_?R_[2]:'Hari lain jadi hari istirahat'}</p></div>
+  <div class="wmain">${P?P[2].map(([v,e,t])=>`<button type="button" class="opt${W[k]===v||(k==='goal'&&v<0&&W.goal<0)||(k==='pace'&&W.goal===v)?' on':''}" data-v="${v}"><i>${e}</i><span>${t}</span></button>`).join('')
+  :R_?`<div class="${k==='h'?'side':''}"><div class="num"><span id="wv">${W[k]}</span><small> ${R_[1]}</small></div>${picker(k)}</div>
+    ${k==='w'||k==='t'?'<div class="card" id="wi"></div>':''}${k==='neck'?'<button type="button" class="link" id="skip">Belum punya pita ukur? Lewati</button>':''}`
+  :`<div class="days">${PANJANG.map((d,i)=>`<button type="button" class="opt${W.days[i]?' on':''}" data-day="${i}">${d.slice(0,3)}</button>`).join('')}</div>
+    <label>Jam latihan<input type="time" id="wjam" value="${PL.time}"></label>`}</div>
   <p id="werr" role="alert"></p></div>
-  ${P?'':`<button type="button" class="wnext">${wi===S.length-1?'Susun rencanaku':'Lanjutkan'}</button>`}`;
+  <div class="wfoot">${P?'':`<button type="button" class="wnext">${wi===S.length-1?'Susun rencanaku':'Lanjutkan'}</button>`}</div>`;
   const q=s=>$('wiz').querySelector(s),all=s=>$('wiz').querySelectorAll(s);
-  q('.wback').hidden=wi===0&&!load('cm',null)&&!!window.loginRequired;
-  q('.wback').onclick=()=>{if(wi){wi--;wizDraw(-1)}else load('cm',null)?tab(4):show('intro')};
-  all('[data-v]').forEach(x=>x.onclick=()=>{const v=x.dataset.v;W[k]=isNaN(v)?v:+v;if(k==='pace')W.goal=W.pace;all('[data-v]').forEach(y=>y.classList.toggle('on',y===x));setTimeout(wizNext,220)});
-  if(R_){const set=v=>{W[k]=Math.max(a,Math.min(b,v));q('#wr').value=W[k];$('wv').textContent=W[k];if(k==='w')$('wi').innerHTML=bmiInfo();if(k==='t')$('wi').innerHTML=goalInfo()};
-    q('#wr').oninput=e=>set(+e.target.value);all('[data-d]').forEach(x=>x.onclick=()=>set(W[k]+ +x.dataset.d));set(W[k])}
+  q('.wback').style.visibility=wi===0&&!load('cm',null)&&window.loginRequired?'hidden':'';
+  q('.wback').onclick=()=>{if(wi){wi--;wizDraw()}else load('cm',null)?tab(4):show('intro')};
+  all('[data-v]').forEach(x=>x.onclick=()=>{const v=x.dataset.v;W[k]=isNaN(v)?v:+v;if(k==='pace')W.goal=W.pace;all('[data-v]').forEach(y=>y.classList.toggle('on',y===x));setTimeout(wizNext,180)});
+  if(R_){if(k==='age')q('#wv').parentNode.hidden=true;bindPicker(k,()=>{if(k==='w')$('wi').innerHTML=bmiInfo();if(k==='t')$('wi').innerHTML=goalInfo()})}
+  if(q('#skip'))q('#skip').onclick=()=>{W.est=true;wi++;wizDraw()};
   all('[data-day]').forEach(x=>x.onclick=()=>{const i=+x.dataset.day;W.days[i]=!W.days[i];x.classList.toggle('on',W.days[i])});
   if(q('.wnext'))q('.wnext').onclick=()=>{
+    if(k==='neck'&&W.est){W.est=false;wi++;return wizDraw()}
     if(k==='waist'&&W.waist-W.neck<15){$('werr').textContent='Lingkar perut harus jauh lebih besar dari leher. Cek ukurannya.';return}
     if(k==='days'){if(W.days.filter(Boolean).length<2){$('werr').textContent='Pilih minimal 2 hari.';return}PL.time=$('wjam').value||'17:00'}
     wizNext()}}
-function wizNext(){if($('data').hidden)return;if(wi<steps().length-1){wi++;wizDraw(1)}else wizDone()}
+function wizNext(){if($('data').hidden)return;if(wi<steps().length-1){wi++;wizDraw()}else wizDone()}
 function wizDone(){
   if(W.goal<0&&W.pace)W.goal=W.pace;
   PL.lvl=W.lvl||0;if(W.sakit){PL.knee=W.sakit==='knee';PL.safe=W.sakit==='ok'}
   if(String(W.days)!==String(PL.days.map(x=>x!=='R'))){let j=0;PL.days=W.days.map(on=>on?ROT[j++%ROT.length]:'R')}
-  savePL();keep('bbt',W.goal?W.t:0);
+  savePL();keep('bbt',W.goal?W.t:0);EST=W.est;
+  if(W.est){W.waist=W.waist||80}
   for(const k of ['sex','act','goal',...Object.keys(WDEF)])$(k).value=W[k];
-  $('wiz').innerHTML='<div class="load"><div class="num" id="pct">0%</div><p>Menyusun rencana pribadimu…</p><div class="track"><i id="pbar" style="width:0;animation:none"></i></div></div>';
-  let p=0;clearInterval(wt);wt=setInterval(()=>{if($('data').hidden)return clearInterval(wt);p=Math.min(100,p+4);$('pct').textContent=p+'%';$('pbar').style.width=p+'%';
-    if(p===100){clearInterval(wt);$('f').requestSubmit();if(!$('hasil').hidden)planCard();else{wi=0;wizDraw()}}},70)}
+  $('wiz').innerHTML='<div class="load"><div class="spin"></div><b>Menyusun rencanamu…</b></div>';
+  clearTimeout(wt);wt=setTimeout(()=>{if($('data').hidden)return;$('f').requestSubmit();if(!$('hasil').hidden)planCard();else{wi=0;wizDraw()}},900)}
 // perkiraan waktu: 7.700 kkal kira-kira 1 kg
 function planCard(){const hari=PL.days.filter(x=>x!=='R').length,beda=W.goal?Math.abs(W.w-W.t):0,harian=Math.abs(R.tdee-R.target);
   const el=document.createElement('div');el.className='card plan';
   const kapan=beda&&harian>50&&(W.t<W.w)===(W.goal<0)?new Date(Date.now()+Math.ceil(beda*7700/harian)*864e5).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'';
-  el.innerHTML=`<b>Rencanamu siap</b>${kapan?`Perkiraan <strong>${n(W.t)} kg</strong> sekitar <strong>${kapan}</strong><svg viewBox="0 0 300 90" role="img" aria-label="Perkiraan perubahan berat badan"><path d="${W.goal<0?'M8 14C90 18 150 72 292 74':'M8 74C90 70 150 16 292 14'}"/><circle cx="8" cy="${W.goal<0?14:74}" r="5"/><circle cx="292" cy="${W.goal<0?74:14}" r="5"/></svg><span class="row"><span>Hari ini ${n(W.w)} kg</span><span>${n(W.t)} kg</span></span>`:''}<p>Latihan ${hari} hari seminggu, jam ${PL.time}. ${kapan?'Ini hitungan kasar; tiap tubuh berbeda.':''}</p>`;
-  $('hasil').prepend(el)}
+  el.innerHTML=`<b>Perkiraan perjalananmu</b>${kapan?`Perkiraan <strong>${n(W.t)} kg</strong> sekitar <strong>${kapan}</strong><svg viewBox="0 0 300 90" role="img" aria-label="Perkiraan perubahan berat badan"><path d="${W.goal<0?'M8 14C90 18 150 72 292 74':'M8 74C90 70 150 16 292 14'}"/><circle cx="8" cy="${W.goal<0?14:74}" r="5"/><circle cx="292" cy="${W.goal<0?74:14}" r="5"/></svg><span class="row"><span>Hari ini ${n(W.w)} kg</span><span>${n(W.t)} kg</span></span>`:''}<p>Latihan ${hari} hari seminggu, jam ${PL.time}. ${kapan?'Ini hitungan kasar; tiap tubuh berbeda.':''}</p>`;
+  $('hasil').querySelector('.hero').after(el)}
 enhance($('data'));
 $('mulai').onclick=()=>{if(!window.googleLogin)return show('data');
-  $('daftar').innerHTML=`<div class="logo">👋</div><h1>Buat akunmu</h1><p>Datamu tersimpan online, jadi tidak hilang dan bisa dibuka di HP lain.</p>
-  <button id="glogin">Daftar / masuk dengan Google</button>${window.loginRequired?'':'<button class="ghost" id="tamu">Lanjut tanpa akun</button>'}<button class="link" id="bintro">‹ Kembali</button>`;
-  $('glogin').onclick=window.googleLogin;if($('tamu'))$('tamu').onclick=()=>show('data');$('bintro').onclick=()=>show('intro');show('daftar')};
+  const bye=localStorage.getItem('bye');
+  $('daftar').innerHTML=`<div class="center"><div class="logo">${ico(bye?'check':'user')}</div><h1>${bye?'Kamu sudah keluar':'Buat akunmu'}</h1><p id="dp"></p></div>
+  <div class="foot"><button id="glogin">${bye?'Masuk lagi dengan Google':'Lanjut dengan Google'}</button>${window.loginRequired?'':'<button class="ghost" id="tamu">Lanjut tanpa akun</button>'}${bye?'':'<button class="link" id="bintro">Kembali</button>'}</div>`;
+  $('dp').textContent=bye?`Data ${bye} aman tersimpan. Masuk lagi untuk melanjutkan.`:'Datamu tersimpan online, jadi tidak hilang dan bisa dibuka di HP lain.';
+  $('glogin').onclick=window.googleLogin;if($('tamu'))$('tamu').onclick=()=>show('data');if($('bintro'))$('bintro').onclick=()=>show('intro');show('daftar')};
 addEventListener('click',e=>{if(!e.target.closest('.dd'))document.querySelectorAll('.dd.open').forEach(closeDD)});
 $('f').onsubmit=e=>{
   e.preventDefault();
-  const d={sex:$('sex').value,act:+$('act').value,goal:+$('goal').value};
+  const d={est:EST,sex:$('sex').value,act:+$('act').value,goal:+$('goal').value};
   for(const k in LIM){d[k]=+$(k).value;if(k==='hip'&&d.sex==='m')continue;const[a,b]=LIM[k];
     if(!(d[k]>=a&&d[k]<=b)){$('err').textContent=`${NAMA[k]} harus antara ${a} dan ${b}.`;$(k).focus();return}}
   if(d.waist-d.neck<15){$('err').textContent='Cek lagi: lingkar perut harus jauh lebih besar dari leher.';return}
-  $('err').textContent='';R=calc(d);keep('bb',{...load('bb',{}),[key()]:d.w});render();show('hasil');countBf();
+  $('err').textContent='';R=calc(d);keep('bb',{...load('bb',{}),[key()]:d.w});render();show('hasil');
   try{localStorage.setItem('cm',JSON.stringify(d))}catch{}
 };
 document.querySelector('nav').innerHTML=tabs.map(([t,p])=>`<button aria-label="${t}"><svg viewBox="0 0 24 24">${p}</svg><span>${t}</span></button>`).join('');
@@ -668,4 +710,4 @@ document.querySelector('nav').innerHTML=tabs.map(([t,p])=>`<button aria-label="$
 try{const d=JSON.parse(localStorage.getItem('cm'));if(d){for(const k in d)if($(k))$(k).value=d[k];document.querySelectorAll('select').forEach(x=>x.dispatchEvent(new Event('change')));R=calc(d);render();tab(0)}}catch{}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-<script src="cloud.js?v=4"></script>
+<script src="cloud.js?v=5"></script>
