@@ -573,8 +573,8 @@ const enhance=root=>root.querySelectorAll('select').forEach(sel=>{
 enhance($('data'));
 $('mulai').onclick=()=>{if(!window.googleLogin)return show('data');
   $('daftar').innerHTML=`<div class="logo">👋</div><h1>Buat akunmu</h1><p>Datamu tersimpan online, jadi tidak hilang dan bisa dibuka di HP lain.</p>
-  <button id="glogin">Daftar / masuk dengan Google</button><button class="ghost" id="tamu">Lanjut tanpa akun</button><button class="link" id="bintro">‹ Kembali</button>`;
-  $('glogin').onclick=window.googleLogin;$('tamu').onclick=()=>show('data');$('bintro').onclick=()=>show('intro');show('daftar')};
+  <button id="glogin">Daftar / masuk dengan Google</button>${window.loginRequired?'':'<button class="ghost" id="tamu">Lanjut tanpa akun</button>'}<button class="link" id="bintro">‹ Kembali</button>`;
+  $('glogin').onclick=window.googleLogin;if($('tamu'))$('tamu').onclick=()=>show('data');$('bintro').onclick=()=>show('intro');show('daftar')};
 addEventListener('click',e=>{if(!e.target.closest('.dd'))document.querySelectorAll('.dd.open').forEach(closeDD)});
 $('f').onsubmit=e=>{
   e.preventDefault();

@@ -1,7 +1,11 @@
 // Login Google + sinkron data lewat Supabase. Publishable key memang untuk publik; data dijaga RLS (lihat supabase.sql).
 (()=>{
+// login wajib: tanpa sesi tersimpan, yang tampil hanya kenalan dan layar masuk
+window.loginRequired=true;
+const hasSession=()=>Object.keys(localStorage).some(k=>k.startsWith('sb-')&&k.endsWith('auth-token'));
+const gate=()=>{if(localStorage.getItem('seen'))document.getElementById('mulai').click();else show('intro')};
 const sb=window.supabase?.createClient('https://ufhrrxnifaiwkyenfflw.supabase.co','sb_publishable_L2cf12BAuOTZsqCWfSgO8Q_MFHBRgcU');
-if(!sb)return;
+if(!sb){if(!hasSession()){window.googleLogin=()=>toast('Butuh internet untuk masuk');gate()}return}
 const KEYS=['jam','cm','log','air','plan','ex','mine','bb','bbt','full8'];
 const snap=()=>JSON.stringify(Object.fromEntries(KEYS.map(k=>[k,localStorage.getItem(k)]).filter(x=>x[1]!=null)));
 const meta=()=>{try{return JSON.parse(localStorage.getItem('sync'))||{}}catch{return{}}};
@@ -14,7 +18,7 @@ function apply(row){
 
 async function sync(){
   if(!user||busy)return;
-  if(!Object.keys(localStorage).some(k=>k.startsWith('sb-'))){user=null;return} // data lokal baru dihapus: jangan dipulihkan diam-diam
+  if(!hasSession()){user=null;return} // data lokal baru dihapus: jangan dipulihkan diam-diam
   busy=true;
   try{
     const{data:row,error}=await sb.from('user_data').select('data,updated_at').eq('user_id',user.id).maybeSingle();
@@ -33,13 +37,15 @@ async function sync(){
   }catch(e){console.warn(e);say('Belum tersinkron. Cek internet, lalu buka lagi.')}
   finally{busy=false;ready=true}}
 
-const login=async()=>{const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)toast('Login gagal, coba lagi')};
+const login=async()=>{const{error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname,queryParams:{prompt:'select_account'}}});if(error)toast('Login gagal, coba lagi')};
 
 function box(){
   const el=document.createElement('div');el.className='card cloud';
   if(user){el.innerHTML='<b></b><p id="cstat"></p><button class="ghost" type="button">Keluar</button>';
     el.querySelector('b').textContent=user.email;el.querySelector('p').textContent=status;
-    el.querySelector('button').onclick=async()=>{await sync();await sb.auth.signOut();location.reload()}}
+    el.querySelector('button').onclick=async()=>{await sync();
+      if(meta().snap!==snap()&&!confirm('Data terbaru belum tersimpan online. Kalau keluar sekarang, data itu hilang. Tetap keluar?'))return;
+      ready=false;user=null;await sb.auth.signOut({scope:'local'});localStorage.clear();localStorage.setItem('seen','1');location.reload()}}
   else{el.innerHTML='<p>Simpan data online supaya tidak hilang dan bisa dibuka di HP lain.</p><button type="button">Masuk dengan Google</button>';
     el.querySelector('button').onclick=login}
   return el}
@@ -48,11 +54,15 @@ function paint(){
   const h=[...document.querySelectorAll('#akun h2')].find(x=>x.textContent==='Pengaturan');if(h)h.before(box())}
 
 window.googleLogin=login;
+if(!hasSession())gate();
 const err=new URLSearchParams(location.hash.slice(1)||location.search).get('error_description');if(err)toast('Login Google gagal: '+err);
-const next=()=>{if(user&&!localStorage.getItem('cm')&&['intro','daftar'].some(i=>!document.getElementById(i).hidden))show('data')};
+const next=()=>{if(!user||!['intro','daftar'].some(i=>!document.getElementById(i).hidden))return;if(!localStorage.getItem('cm'))show('data')}; // kalau cm ada, apply() sudah memuat ulang halaman
 const open=openAkun;openAkun=()=>{open();paint()};
 if(!document.getElementById('home').hidden)render();
-sb.auth.onAuthStateChange((_,session)=>{const id=user?.id;user=session?.user||null;paint();
+sb.auth.onAuthStateChange((_,session)=>{const id=user?.id;user=session?.user||null;
+  if(user){localStorage.setItem('seen','1');const m=meta();if(m.uid&&m.uid!==user.id){KEYS.forEach(k=>localStorage.removeItem(k));localStorage.removeItem('sync');return location.reload()}}
+  else if(!hasSession()&&['intro','daftar'].every(i=>document.getElementById(i).hidden))gate();
+  paint();
   if(user&&user.id!==id)setTimeout(()=>sync().then(next))}); // setTimeout: supabase-js melarang query di dalam callback ini
 setInterval(()=>{if(ready&&user&&meta().snap!==snap())sync()},5000);
 document.addEventListener('visibilitychange',()=>{if(ready)sync()});
