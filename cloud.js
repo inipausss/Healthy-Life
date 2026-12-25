@@ -2,7 +2,7 @@
 (()=>{
 // login wajib: tanpa sesi tersimpan, yang tampil hanya kenalan dan layar masuk
 window.loginRequired=true;
-const hasSession=()=>Object.keys(localStorage).some(k=>k.startsWith('sb-')&&k.endsWith('auth-token'));
+const hasSession=()=>!!localStorage.getItem('sb-ufhrrxnifaiwkyenfflw-auth-token');
 const gate=()=>{if(localStorage.getItem('seen'))document.getElementById('mulai').click();else show('intro')};
 const sb=window.supabase?.createClient('https://ufhrrxnifaiwkyenfflw.supabase.co','sb_publishable_L2cf12BAuOTZsqCWfSgO8Q_MFHBRgcU');
 if(!sb){if(!hasSession()){window.googleLogin=()=>toast('Butuh internet untuk masuk');gate()}return}
@@ -49,7 +49,7 @@ async function logout(){
   if(!await sheet('Keluar dari akun?','Datamu tetap tersimpan di akun Google ini.','Keluar'))return;
   await sync();
   if(meta().snap!==snap()&&!await sheet('Data terbaru belum tersimpan','Kalau keluar sekarang, perubahan terakhir hilang.','Tetap keluar'))return;
-  const email=user.email;ready=false;user=null;await sb.auth.signOut({scope:'local'});localStorage.clear();localStorage.setItem('seen','1');localStorage.setItem('bye',email);location.reload()}
+  const email=user.email;ready=false;user=null;await sb.auth.signOut({scope:'local'});hapusData();localStorage.setItem('seen','1');localStorage.setItem('bye',email);location.reload()}
 function paint(){
   document.querySelectorAll('.cloud').forEach(x=>x.remove());
   const top=document.querySelector('#akun>.row');if(!top)return;

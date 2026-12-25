@@ -271,6 +271,8 @@ const LIM={age:[18,80],h:[130,220],w:[35,200],neck:[20,60],waist:[50,180],hip:[6
 const NAMA={age:'Usia',h:'Tinggi',w:'Berat',neck:'Lingkar leher',waist:'Lingkar perut',hip:'Lingkar pinggul'};
 const tabs=[['Beranda','<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['Catat','<path d="M12 5v14M5 12h14"/>'],['Statistik','<path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/>'],['Latihan','<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>'],['Akun','<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>']];
 let R,EST=false;
+// alamat github.io dipakai bersama app lain milik user: hapus hanya kunci milik app ini, jangan localStorage.clear()
+const hapusData=()=>{try{['jam','cm','log','air','plan','ex','mine','bb','bbt','full8','sync','seen','bye','sb-ufhrrxnifaiwkyenfflw-auth-token'].forEach(k=>localStorage.removeItem(k))}catch{}};
 function show(id){stopPlay();if(id!=='play')sleep();for(const s of ['intro','daftar','data','hasil','home','akun','catat','stat','latih','play'])$(s).hidden=s!==id;document.querySelector('nav').hidden=!['home','akun','catat','stat','latih'].includes(id);scrollTo(0,0);if(id==='data')wizStart()}
 function run(f){const t0=performance.now();f(0);(function step(t){const k=Math.min(1,Math.max(0,(t-t0)/600));f(1-(1-k)**3);if(k<1)requestAnimationFrame(step)})(t0)}
 function count(){const ring=document.querySelector('.ring'),el=ring.querySelector('b'),left=R.target-total(todayLog()).k;
@@ -465,7 +467,7 @@ function openAkun(){
   $('restore').onclick=()=>{try{const o=JSON.parse($('rs').value.replace(/[<>]/g,''));if(!o.cm)throw 0;JSON.parse(o.cm);
     for(const k of KEYS)if(typeof o[k]==='string'){JSON.parse(o[k]);localStorage.setItem(k,o[k])}location.reload()}catch{toast('Teks cadangan tidak valid')}};
   $('close').onclick=()=>tab(0);$('edit').onclick=()=>show('data');
-  $('reset').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent='Ketuk lagi untuk menghapus';return}try{localStorage.clear()}catch{}water=0;LOG={};PL=newPL();EX={};MINE.forEach(i=>FOOD[i][0]='');MINE.length=0;$('f').reset();document.querySelectorAll('select').forEach(x=>x.dispatchEvent(new Event('change')));show('intro')};
+  $('reset').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent='Ketuk lagi untuk menghapus';return}hapusData();water=0;LOG={};PL=newPL();EX={};MINE.forEach(i=>FOOD[i][0]='');MINE.length=0;$('f').reset();document.querySelectorAll('select').forEach(x=>x.dispatchEvent(new Event('change')));show('intro')};
   [...document.querySelector('nav').children].forEach((b,k)=>b.classList.toggle('on',k===4));show('akun');
 }
 function render(){
@@ -738,4 +740,4 @@ document.querySelector('nav').innerHTML=tabs.map(([t,p])=>`<button aria-label="$
 try{const d=JSON.parse(localStorage.getItem('cm'));if(d){for(const k in d)if($(k))$(k).value=d[k];document.querySelectorAll('select').forEach(x=>x.dispatchEvent(new Event('change')));R=calc(d);render();tab(0)}}catch{}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-<script src="cloud.js?v=5"></script>
+<script src="cloud.js?v=6"></script>
