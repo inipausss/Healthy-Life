@@ -6,7 +6,7 @@ const hasSession=()=>!!localStorage.getItem('sb-ufhrrxnifaiwkyenfflw-auth-token'
 const gate=()=>{if(localStorage.getItem('seen'))document.getElementById('mulai').click();else show('intro')};
 const sb=window.supabase?.createClient('https://ufhrrxnifaiwkyenfflw.supabase.co','sb_publishable_L2cf12BAuOTZsqCWfSgO8Q_MFHBRgcU');
 if(!sb){if(!hasSession()){window.googleLogin=()=>toast('Butuh internet untuk masuk');gate()}return}
-const KEYS=['jam','cm','log','air','plan','ex','mine','bb','bbt','full8'];
+const KEYS=['jam','cm','log','air','plan','ex','mine','bb','bbt','full8','airlog'];
 const snap=()=>JSON.stringify(Object.fromEntries(KEYS.map(k=>[k,localStorage.getItem(k)]).filter(x=>x[1]!=null)));
 const meta=()=>{try{return JSON.parse(localStorage.getItem('sync'))||{}}catch{return{}}};
 let user=null,busy=false,ready=false,status='';
