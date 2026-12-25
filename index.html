@@ -195,6 +195,11 @@ nav button:nth-child(2){margin:-38px 0 0}
 .now{display:inline-block;background:var(--lime);font-weight:800;font-size:12px;letter-spacing:.08em;padding:3px 12px;border-radius:12px;margin-bottom:6px}
 .flash{position:fixed;inset:0;z-index:50;display:grid;place-content:center;font-size:52px;font-weight:800;pointer-events:none;animation:flash .9s ease-in forwards}.flash.g{background:var(--lime);color:var(--fg)}.flash.r{background:var(--blue);color:#fff}@keyframes flash{60%{opacity:1}to{opacity:0}}
 #play.resting #ok{background:#fff;color:var(--blue)}
+.h0{background:#e6eaf4}.h1{background:var(--lime)}.h2{background:#ffc26b}.h3{background:#f4772e}.h4{background:#b3261e}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:10px;text-align:center}.cal span{font-size:11px;color:var(--mute)}
+.cal button{aspect-ratio:1;padding:0;border-radius:10px;color:var(--fg);font-size:12px;font-weight:600;min-width:0}.cal button.h3,.cal button.h4{color:#fff}.cal button.now{box-shadow:inset 0 0 0 2px var(--fg)}.cal button:disabled{background:none;color:#aab4cc;cursor:default}
+#heat [data-b]{width:36px;height:36px;padding:8px;border-radius:50%;background:#fff;color:var(--fg)}#heat [data-b="1"] svg{transform:scaleX(-1)}#heat [data-b]:disabled{opacity:.3}
+#heat p{margin:10px 0 6px;font-size:12px;text-align:center}.legend{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}.legend span{display:flex;align-items:center;gap:4px}.legend i{width:12px;height:12px;border-radius:4px}
 </style>
 <main>
 <section id="intro">
@@ -470,6 +475,20 @@ function openAkun(){
   $('reset').onclick=e=>{if(!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent='Ketuk lagi untuk menghapus';return}hapusData();water=0;LOG={};PL=newPL();EX={};MINE.forEach(i=>FOOD[i][0]='');MINE.length=0;$('f').reset();document.querySelectorAll('select').forEach(x=>x.dispatchEvent(new Event('change')));show('intro')};
   [...document.querySelector('nav').children].forEach((b,k)=>b.classList.toggle('on',k===4));show('akun');
 }
+// kalender panas: 0 belum dicatat, 1 sesuai target, 2-4 makin jauh melewati target
+const panas=(k,g)=>!k?0:k<=g*1.05?1:k<=g*1.15?2:k<=g*1.3?3:4;
+let bln=0; // 0 = bulan ini, -1 = bulan lalu
+function drawHeat(){
+  const now=new Date(),a=new Date(now.getFullYear(),now.getMonth()+bln,1),y=a.getFullYear(),m=a.getMonth(),g=R.target;
+  // ponytail: hari lama dibandingkan dengan target sekarang; simpan target per hari kalau perlu akurat
+  const sel=Array.from({length:new Date(y,m+1,0).getDate()},(_,i)=>{const t=new Date(y,m,i+1),k=total(LOG[key(t)]||[]).k;
+    const ket=`${t.toLocaleDateString('id-ID',{day:'numeric',month:'long'})}: ${!k?'belum dicatat':`${n(k)} kkal, ${k>g*1.05?`lebih ${n(k-g)}`:'sesuai target'}`}`;
+    return`<button type="button" class="h${panas(k,g)}${key(t)===key()?' now':''}" data-ket="${ket}" aria-label="${ket}"${t>now?' disabled':''}>${i+1}</button>`}).join('');
+  $('heat').innerHTML=`<div class="row"><button type="button" data-b="-1" aria-label="Bulan sebelumnya">${ico('back')}</button><b>${a.toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</b><button type="button" data-b="1" aria-label="Bulan berikutnya"${bln?'':' disabled'}>${ico('back')}</button></div>
+  <div class="cal">${['S','S','R','K','J','S','M'].map(d=>`<span>${d}</span>`).join('')}${'<span></span>'.repeat((a.getDay()+6)%7)}${sel}</div>
+  <p id="ket">Ketuk tanggal untuk lihat kalorinya</p><div class="legend"><span><i class="h1"></i>Sesuai target</span><span>Lebih<i class="h2"></i><i class="h3"></i><i class="h4"></i>Jauh lebih</span></div>`;
+  $('heat').querySelectorAll('[data-b]').forEach(x=>x.onclick=()=>{bln+=+x.dataset.b;drawHeat()});
+  $('heat').querySelectorAll('[data-ket]').forEach(x=>x.onclick=()=>{$('ket').textContent=x.dataset.ket})}
 function render(){
   const baris=(a,b,c='')=>`<div class="row line2"><span>${a}</span><b class="${c}">${b}</b></div>`;
   $('hasil').innerHTML=`<div><h1>Rencanamu siap</h1><p>Estimasi, bukan diagnosis medis</p></div>
@@ -487,10 +506,11 @@ function render(){
   <div class="card"><b>Air minum</b><span id="wn"></span><div id="water">${Array.from({length:8},(_,i)=>`<button aria-label="Gelas ${i+1}" data-g="${i+1}"></button>`).join('')}</div></div>
   <button class="card promo" data-tab="3"><b>Latihan hari ini</b><span>${todayF()==='R'?'Istirahat dulu':F[todayF()][0]+', '+burn(todayF())[0]+' menit'}${EX[key()]?' ✓':''}</span><em>›</em></button></div>
   <h2>Sekarang</h2>${nowCards()}
+  <h2>Riwayat kalori</h2><div class="card" id="heat"></div>
 `;
   $('home').querySelectorAll('[data-tab]').forEach(x=>x.onclick=()=>tab(+x.dataset.tab));
   $('home').querySelectorAll('[data-g]').forEach(x=>x.onclick=()=>{const v=+x.dataset.g;setWater(water===v?v-1:v)});
-  $('lvl').onclick=openAkun;$('home').querySelectorAll('[data-meal]').forEach(x=>x.onclick=()=>openCatat(+x.dataset.meal));setWater(water);
+  $('lvl').onclick=openAkun;$('home').querySelectorAll('[data-meal]').forEach(x=>x.onclick=()=>openCatat(+x.dataset.meal));setWater(water);drawHeat();
   $('go').onclick=()=>tab(0);$('back').onclick=()=>show('data');
 }
 $('sex').onchange=()=>$('hipL').hidden=$('sex').value==='m';
