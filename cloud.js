@@ -50,13 +50,20 @@ async function logout(){
   await sync();
   if(meta().snap!==snap()&&!await sheet('Data terbaru belum tersimpan','Kalau keluar sekarang, perubahan terakhir hilang.','Tetap keluar'))return;
   const email=user.email;ready=false;user=null;await sb.auth.signOut({scope:'local'});hapusData();localStorage.setItem('seen','1');localStorage.setItem('bye',email);location.reload()}
+async function hapusAkun(){
+  if(!await sheet('Hapus akun?','Akun dan semua data online serta di HP ini dihapus permanen. Tidak bisa dibatalkan.','Hapus permanen'))return;
+  ready=false;
+  const{error}=await sb.rpc('hapus_akun');
+  if(error){console.warn(error);ready=true;return toast('Akun belum bisa dihapus. Coba lagi nanti.')}
+  user=null;try{await sb.auth.signOut({scope:'local'})}catch{}hapusData();localStorage.setItem('seen','1');location.reload()}
 function paint(){
   document.querySelectorAll('.cloud').forEach(x=>x.remove());
   const top=document.querySelector('#akun>.row');if(!top)return;
   if(!user){const b=document.createElement('button');b.type='button';b.className='cloud';b.textContent='Masuk dengan Google';b.onclick=login;top.after(b);return}
   const el=document.createElement('div');el.className='card cloud';el.innerHTML='<b></b><p id="cstat"></p>';
   el.querySelector('b').textContent=user.email;el.querySelector('p').textContent=status;top.after(el);
-  const out=document.createElement('button');out.type='button';out.className='cloud out';out.textContent='Keluar dari akun';out.onclick=logout;document.getElementById('akun').append(out)}
+  const out=document.createElement('button');out.type='button';out.className='cloud out';out.textContent='Keluar dari akun';out.onclick=logout;const del=document.createElement('button');del.type='button';del.className='cloud link';del.textContent='Hapus akun dan semua data';del.onclick=hapusAkun;
+  document.getElementById('akun').append(out,del)}
 
 window.googleLogin=login;
 if(!hasSession())gate();
