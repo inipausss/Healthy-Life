@@ -214,6 +214,7 @@ nav button:nth-child(2){margin:-38px 0 0}
 #cam .galeri{background:#0008;color:#fff;padding:10px 18px}#cam .jepret{width:76px;height:76px;padding:0;border-radius:50%;background:var(--lime);border:5px solid #fff}#cam .jepret:disabled{opacity:.4}
 .find{grid-template-columns:minmax(0,1fr) auto}.scanbtn[hidden]{display:none!important}
 .setuju{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:12px;margin:0}.setuju input{width:20px;height:20px;flex:none;margin:0}#glogin:disabled{opacity:.4}
+.porsi{display:flex;gap:8px;align-items:center;margin-top:4px}.porsi b{min-width:34px;text-align:center;color:var(--fg)}.hari .item .porsi button{width:28px;height:28px;padding:0;font-size:16px}.tags #atur{background:var(--blue);color:#fff}
 </style>
 <main>
 <section id="intro">
@@ -429,7 +430,8 @@ function drawCatat(){
     tray()};
   const meal=()=>{logged=isi().map((x,i)=>[x,i]).filter(([x])=>x[6]===pick);
     $('jn').textContent='Jatah '+meals[pick][0].toLowerCase();$('jq').textContent=n(jatah())+' kkal';
-    $('logged').innerHTML=logged.length?`<div class="tags">${logged.map(([x,i])=>`<button data-del="${i}" aria-label="Hapus ${x[0]} dari catatan">✓ ${x[0]} ✕</button>`).join('')}</div>`:'';
+    $('logged').innerHTML=logged.length?`<div class="tags">${logged.map(([x,i])=>`<button data-del="${i}" aria-label="Hapus ${x[0]} dari catatan">✓ ${x[0]} ✕</button>`).join('')}<button id="atur">Atur porsi</button></div>`:'';
+    if($('atur'))$('atur').onclick=()=>buka(hari||new Date());
     const last=(LOG[key((hari?+hari:Date.now())-864e5)]||[]).filter(x=>x[6]===pick&&idOf(x[0])>=0);
     if(!logged.length&&last.length){$('logged').innerHTML=`<button class="ghost" id="again">↻ ${hari?'Sama seperti hari sebelumnya':'Sama seperti kemarin'}: ${last.map(x=>x[0]).join(', ')}</button>`;$('again').onclick=()=>{last.forEach(x=>cart.push(idOf(x[0])));$('logged').innerHTML='';list()}}
     $('logged').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{LOG[dk()].splice(+b.dataset.del,1);try{localStorage.setItem('log',JSON.stringify(LOG))}catch{}meal();tray()})};
@@ -499,7 +501,7 @@ function openAkun(){
   <div class="grid3">${tile(ico('flame'),st.cur,'Streak')}${tile(ico('chart'),st.best,'Terpanjang')}${tile(ico('trophy'),st.xp,'Total XP')}${tile(ico('calendar'),st.days,'Hari aktif')}${tile(ico('utensils'),st.trx,'Makanan')}${tile(ico('medal'),got,'Lencana')}</div>
   <div class="row"><h2>Pencapaian</h2><span>${got}/${st.badges.length}</span></div>
   <div class="grid3">${st.badges.map(([ic,t,d,ok])=>`<div class="card tile ${ok?'':'locked'}"><i>${ico(ok?ic:'lock')}</i><strong>${t}</strong>${d}</div>`).join('')}</div>
-  <h2>Pengaturan</h2><button class="ghost" id="edit">Ubah data diri</button><h2>Pengingat</h2><p>Atur jamnya, lalu tambahkan ke Google Calendar. Ketuk Simpan di sana.</p>${remind()}<button class="ghost" id="backup">Salin cadangan data</button><details class="card"><summary>Pulihkan cadangan</summary><textarea id="rs" rows="4" aria-label="Tempel teks cadangan" placeholder="Tempel teks cadangan di sini"></textarea><button id="restore">Pulihkan</button></details><button class="ghost" id="reset">Hapus semua data</button><div class="card"><b>Tentang</b><p>Healthy Life memberi perkiraan, bukan diagnosis atau saran medis. Khusus usia 18 tahun ke atas. Kalau hamil, menyusui, atau punya penyakit, tanyakan dokter sebelum mengatur makan atau berlatih. Data makanan: TKPI 2017 dan perkiraan porsi.</p><a href="privacy.html" target="_blank">Kebijakan Privasi</a></div>`;
+  <h2>Pengaturan</h2><button class="ghost" id="edit">Ubah data diri</button><h2>Pengingat</h2><p>Atur jamnya, lalu tambahkan ke Google Calendar. Ketuk Simpan di sana.</p>${remind()}<button class="ghost" id="backup">Salin cadangan data</button><details class="card"><summary>Pulihkan cadangan</summary><textarea id="rs" rows="4" aria-label="Tempel teks cadangan" placeholder="Tempel teks cadangan di sini"></textarea><button id="restore">Pulihkan</button></details><button class="ghost" id="reset">Hapus semua data</button><div class="card"><b>Tentang</b><p>Healthy Life memberi perkiraan, bukan diagnosis atau saran medis. Khusus usia 18 tahun ke atas. Kalau hamil, menyusui, atau punya penyakit, tanyakan dokter sebelum mengatur makan atau berlatih. Data makanan: TKPI 2017 dan perkiraan porsi.</p><p>Ada bug atau saran? Kirim ke <a href="mailto:williprabowoendi@gmail.com?subject=Masukan%20Healthy%20Life">williprabowoendi@gmail.com</a></p><a href="privacy.html" target="_blank">Kebijakan Privasi</a></div>`;
   $('akun').querySelectorAll('[data-r]').forEach(i=>i.onchange=()=>{if(!i.value)return;const t={...load('jam',{}),[i.dataset.r]:i.value};keep('jam',t);i.closest('.rem').querySelector('a').href=calURL(i.dataset.r,i.value)});
   const KEYS=['jam','cm','log','air','plan','ex','mine','bb','bbt','full8','airlog'];
   $('backup').onclick=()=>{let t='';try{t=JSON.stringify(Object.fromEntries(KEYS.map(k=>[k,localStorage.getItem(k)]).filter(x=>x[1]!=null)))}catch{}
@@ -516,12 +518,14 @@ const panas=(k,g)=>!k?0:k<=g*1.05?1:k<=g*1.15?2:k<=g*1.3?3:4;
 let bln=0; // 0 = bulan ini, -1 = bulan lalu
 // pop-up satu hari: lihat, hapus, dan susulkan yang lupa dicatat
 const aman=x=>String(x).replace(/[<>&"]/g,c=>`&#${c.charCodeAt(0)};`);
-const tutup=()=>{$('pop')?.remove()};
+const tutup=()=>{if(!$('pop'))return;$('pop').remove();if(!$('catat').hidden)drawCatat()};
+// entri: [nama, porsi, kkal, karbo, protein, lemak, jam makan, kali]
+function ubahPorsi(e,d){const lama=e[7]||1,baru=Math.max(.5,Math.min(10,lama+d));for(let i=2;i<6;i++)e[i]=e[i]*baru/lama;e[7]=baru}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')tutup()});
 function buka(t){
   const k=key(t),log=LOG[k]||[],jml=total(log).k,g=R.target,air=load('airlog',{})[k]||(k===key()?water:0),ex=EX[k],berat=load('bb',{})[k],f=PL.days[(t.getDay()+6)%7];
   const makan=meals.map(([nama],i)=>{const x=log.map((e,j)=>[e,j]).filter(([e])=>(e[6]||0)===i);
-    return`<div class="grup"><div class="row"><span>${nama}</span><b>${x.length?n(total(x.map(([e])=>e)).k)+' kkal':''}</b></div>${x.map(([e,j])=>`<div class="row item"><span>${aman(e[0])} · ${aman(e[1])}</span><span>${n(e[2])}</span><button type="button" data-hapus="${j}" aria-label="Hapus ${aman(e[0])}">${ico('x')}</button></div>`).join('')}<button type="button" class="tambah" data-isi="${i}">+ Tambah</button></div>`}).join('');
+    return`<div class="grup"><div class="row"><span>${nama}</span><b>${x.length?n(total(x.map(([e])=>e)).k)+' kkal':''}</b></div>${x.map(([e,j])=>`<div class="row item"><span>${aman(e[0])} · ${aman(e[1])}<span class="porsi"><button type="button" data-porsi="${j}" data-d="-0.5" aria-label="Kurangi porsi ${aman(e[0])}">−</button><b>${n(e[7]||1,1)}×</b><button type="button" data-porsi="${j}" data-d="0.5" aria-label="Tambah porsi ${aman(e[0])}">+</button></span></span><span>${n(e[2])}</span><button type="button" data-hapus="${j}" aria-label="Hapus ${aman(e[0])}">${ico('x')}</button></div>`).join('')}<button type="button" class="tambah" data-isi="${i}">+ Tambah</button></div>`}).join('');
   let el=$('pop');if(!el){el=document.createElement('div');el.id='pop';el.className='shade';document.body.append(el)}
   const gulir=el.firstElementChild?.scrollTop||0;
   el.innerHTML=`<div class="sheet hari" role="dialog" aria-modal="true" aria-label="Catatan harian"><div class="row"><div><b>${t.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})}</b><span>${jml?`${n(jml)} kkal · ${jml>g*1.05?`lebih ${n(jml-g)}`:'sesuai target'}`:'Makan belum dicatat'}</span></div><button type="button" class="tutup" aria-label="Tutup">${ico('x')}</button></div>
@@ -533,6 +537,7 @@ function buka(t){
   const lagi=()=>{render();buka(t)}, q=x=>el.querySelectorAll(x);
   el.onclick=e=>{if(e.target===el)tutup()};el.querySelector('.tutup').onclick=tutup;
   q('[data-hapus]').forEach(x=>x.onclick=()=>{LOG[k].splice(+x.dataset.hapus,1);keep('log',LOG);lagi()});
+  q('[data-porsi]').forEach(x=>x.onclick=()=>{ubahPorsi(LOG[k][+x.dataset.porsi],+x.dataset.d);keep('log',LOG);lagi()});
   q('[data-isi]').forEach(x=>x.onclick=()=>{tutup();openCatat(+x.dataset.isi,t)});
   q('[data-air]').forEach(x=>x.onclick=()=>{const v=Math.max(0,Math.min(20,air+ +x.dataset.air));const h=load('airlog',{});h[k]=v;keep('airlog',h);if(k===key()){water=v;keep('air',{d:today,v})}lagi()});
   if($('olah'))$('olah').onclick=()=>{if(ex)delete EX[k];else{const[min,kcal]=burn(f);EX[k]={f,min,kcal}}savePL();lagi()};
@@ -819,4 +824,4 @@ document.querySelector('nav').innerHTML=tabs.map(([t,p])=>`<button aria-label="$
 try{const d=JSON.parse(localStorage.getItem('cm'));if(d){for(const k in d)if($(k))$(k).value=d[k];document.querySelectorAll('select').forEach(x=>x.dispatchEvent(new Event('change')));R=calc(d);render();tab(0)}}catch{}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-<script src="cloud.js?v=8"></script>
+<script src="cloud.js?v=9"></script>

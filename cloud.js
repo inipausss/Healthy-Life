@@ -1,5 +1,7 @@
 // Login Google + sinkron data lewat Supabase. Publishable key memang untuk publik; data dijaga RLS (lihat supabase.sql).
 (()=>{
+// bisa dipasang dan tetap terbuka tanpa internet
+if(location.protocol==='https:'||location.hostname==='localhost')navigator.serviceWorker?.register('sw.js').catch(()=>{});
 // login wajib: tanpa sesi tersimpan, yang tampil hanya kenalan dan layar masuk
 window.loginRequired=true;
 const hasSession=()=>!!localStorage.getItem('sb-ufhrrxnifaiwkyenfflw-auth-token');
