@@ -207,6 +207,11 @@ nav button:nth-child(2){margin:-38px 0 0}
 .hari .item{font-size:13px;color:var(--mute)}.hari .item>:first-child{flex:1;min-width:0}
 .hari .item button,.hari .tutup{width:32px;height:32px;padding:7px;border-radius:50%;background:#fff;color:var(--fg);flex:none}.hari .tutup{background:var(--card)}.hari button .ic{width:18px;height:18px}
 .hari .tambah{background:#fff;color:var(--blue);padding:8px;font-size:13px}.hari #bbh{width:90px;text-align:right}
+#cam{position:fixed;inset:0;z-index:45;background:#000;color:#fff}#cam video{width:100%;height:100%;object-fit:cover}
+#cam p{position:absolute;left:16px;right:70px;top:calc(20px + env(safe-area-inset-top,0px));margin:0;color:#fff;text-shadow:0 1px 4px #000}
+#cam .tutup{position:absolute;right:16px;top:calc(14px + env(safe-area-inset-top,0px));width:42px;height:42px;padding:9px;border-radius:50%;background:#0008;color:#fff}
+#cam .bawah{position:absolute;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:1fr auto 1fr;align-items:center;justify-items:center}
+#cam .galeri{background:#0008;color:#fff;padding:10px 18px}#cam .jepret{width:76px;height:76px;padding:0;border-radius:50%;background:var(--lime);border:5px solid #fff}#cam .jepret:disabled{opacity:.4}
 </style>
 <main>
 <section id="intro">
@@ -285,7 +290,7 @@ const tabs=[['Beranda','<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0
 let R,EST=false;
 // alamat github.io dipakai bersama app lain milik user: hapus hanya kunci milik app ini, jangan localStorage.clear()
 const hapusData=()=>{try{['jam','cm','log','air','plan','ex','mine','bb','bbt','full8','airlog','sync','seen','bye','sb-ufhrrxnifaiwkyenfflw-auth-token'].forEach(k=>localStorage.removeItem(k))}catch{}};
-function show(id){stopPlay();if(id!=='play')sleep();for(const s of ['intro','daftar','data','hasil','home','akun','catat','stat','latih','play'])$(s).hidden=s!==id;document.querySelector('nav').hidden=!['home','akun','catat','stat','latih'].includes(id);scrollTo(0,0);if(id==='data')wizStart()}
+function show(id){tutupKamera();stopPlay();if(id!=='play')sleep();for(const s of ['intro','daftar','data','hasil','home','akun','catat','stat','latih','play'])$(s).hidden=s!==id;document.querySelector('nav').hidden=!['home','akun','catat','stat','latih'].includes(id);scrollTo(0,0);if(id==='data')wizStart()}
 function run(f){const t0=performance.now();f(0);(function step(t){const k=Math.min(1,Math.max(0,(t-t0)/600));f(1-(1-k)**3);if(k<1)requestAnimationFrame(step)})(t0)}
 function count(){const ring=document.querySelector('.ring'),el=ring.querySelector('b'),left=R.target-total(todayLog()).k;
   ring.querySelector('span').textContent=left<0?'kkal lebih':'kkal tersisa';
@@ -402,7 +407,7 @@ function drawCatat(){
   $('catat').innerHTML=`<h1>Catat makan</h1>${hari?`<p class="susulan">Mengisi ${hari.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long'})}</p>`:''}
   <div class="chips" style="--i:${pick}">${meals.map(([a],i)=>`<button class="${i===pick?'on':''}" data-m="${i}"><span>${a.replace('Makan ','').replace(/^./,c=>c.toUpperCase())}</span></button>`).join('')}</div>
   <div class="meter"><div class="row"><span id="jn"></span><span id="jq"></span></div><strong id="sum"></strong><div class="bar"><i id="fill"></i></div></div>
-  <div class="find"><label><input id="q" placeholder="Cari makanan" aria-label="Cari makanan"></label><label class="scanbtn" aria-label="Scan foto makanan">${ico('camera')}<input id="photo" type="file" accept="image/*" hidden></label></div>
+  <div class="find"><label><input id="q" placeholder="Cari makanan" aria-label="Cari makanan"></label><label class="scanbtn" tabindex="0" role="button" aria-label="Scan makanan dengan kamera">${ico('camera')}<input id="photo" type="file" accept="image/*" hidden></label></div>
   <div id="logged"></div>
   <div id="scan"></div>
   <div class="cats">${CATS.map(([c],i)=>`<button class="${i===cat?'on':''}" data-c="${i}">${c}</button>`).join('')}</div>
@@ -445,18 +450,37 @@ function drawCatat(){
     keep('mine',[...load('mine',[]),f]);const id=FOOD.push(f)-1;MINE.push(id);cart.push(id);cat=1;$('q').value='';e.target.reset();$('own').open=false;
     $('catat').querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',+x.dataset.c===1));list();toast('Ditambahkan ke keranjang')};
   // ponytail: hasil scan masih simulasi; ganti SIM dengan panggilan AI lewat server
-  $('photo').onchange=e=>{const file=e.target.files[0];if(!file)return;const rd=new FileReader();rd.onload=()=>{
-    const box=$('scan'),qty=[1,1,1],SIM=[0,7,11];
-    box.innerHTML=`<div class="card shot scanning"><img src="${rd.result}" alt="Foto makananmu"><p>Menganalisis foto…</p></div>`;
+  const pindai=src=>{const box=$('scan'),qty=[1,1,1],SIM=[0,7,11];
+    box.innerHTML=`<div class="card shot scanning"><img src="${src}" alt="Foto makananmu"><p>Menganalisis foto…</p></div>`;
     const card=box.firstChild;
     setTimeout(()=>{if(!card.isConnected)return;card.classList.remove('scanning');card.querySelector('p').remove();
       card.insertAdjacentHTML('beforeend',`<p>Simulasi: hasil contoh, bukan dibaca dari fotomu. Cek porsinya.</p>${SIM.map((f,i)=>`<div class="row res" style="animation-delay:${i*.12}s"><span><b>${FOOD[f][0]}</b>${FOOD[f][1]} · ${FOOD[f][2]} kkal</span><span class="step"><button data-s="${i}" data-d="-1" aria-label="Kurangi ${FOOD[f][0]}">−</button><b id="n${i}">1</b><button data-s="${i}" data-d="1" aria-label="Tambah ${FOOD[f][0]}">+</button></span></div>`).join('')}<button id="use">Tambahkan ke catatan</button>`);
       card.querySelectorAll('[data-s]').forEach(x=>x.onclick=()=>{const i=+x.dataset.s;qty[i]=Math.max(0,qty[i]+ +x.dataset.d);$('n'+i).textContent=qty[i]});
       $('use').onclick=()=>{SIM.forEach((f,i)=>{for(let q=0;q<qty[i];q++)cart.push(f)});box.innerHTML='';list()};
-    },2200)};rd.readAsDataURL(file);e.target.value=''};
+    },2200);box.scrollIntoView({block:'center'})};
+  $('photo').onchange=e=>{const file=e.target.files[0];if(!file)return;tutupKamera();const rd=new FileReader();rd.onload=()=>pindai(rd.result);rd.readAsDataURL(file);e.target.value=''};
+  document.querySelector('.scanbtn').onclick=e=>{if(e.target===$('photo'))return;e.preventDefault();bukaKamera(pindai)};
+  document.querySelector('.scanbtn').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();bukaKamera(pindai)}};
   $('catat').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=+b.dataset.c;$('q').value='';cat=c;$('catat').querySelectorAll('[data-c]').forEach(x=>x.classList.toggle('on',x===b));$('foods').classList.remove('still');list()});
   $('catat').querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=+b.dataset.m;if(m===pick)return;pick=m;cart=[];$('scan').innerHTML='';$('catat').querySelector('.chips').style.setProperty('--i',m);$('catat').querySelectorAll('[data-m]').forEach(x=>x.classList.toggle('on',x===b));$('foods').classList.add('still');meal();list()});
 }
+// kamera live; kalau tidak diizinkan atau tidak didukung, tetap bisa pilih foto
+let alir=null;
+function tutupKamera(){alir?.getTracks().forEach(t=>t.stop());alir=null;$('cam')?.remove()}
+async function bukaKamera(pakai){
+  tutupKamera();const el=document.createElement('div');el.id='cam';el.setAttribute('role','dialog');el.setAttribute('aria-label','Kamera');
+  el.innerHTML=`<video autoplay playsinline muted></video><p>Arahkan ke makananmu</p><button type="button" class="tutup" aria-label="Tutup kamera">${ico('x')}</button>
+  <div class="bawah"><button type="button" class="galeri">Galeri</button><button type="button" class="jepret" aria-label="Ambil foto" disabled></button><span></span></div>`;
+  document.body.append(el);const q=x=>el.querySelector(x),v=q('video');
+  q('.tutup').onclick=tutupKamera;q('.galeri').onclick=()=>$('photo').click();
+  v.onloadedmetadata=()=>q('.jepret').disabled=false;
+  q('.jepret').onclick=()=>{const c=document.createElement('canvas'),k=Math.min(1,900/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d').drawImage(v,0,0,c.width,c.height);tutupKamera();pakai(c.toDataURL('image/jpeg',.8))};
+  try{const st=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+    if(!el.isConnected)return st.getTracks().forEach(t=>t.stop()); // sudah ditutup selagi menunggu izin
+    alir=st;v.srcObject=st}
+  catch{if(el.isConnected)q('p').textContent='Kamera tidak bisa dibuka. Cek izin kamera di browser, atau pilih foto dari Galeri.'}}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&alir)tutupKamera()});
+addEventListener('keydown',e=>{if(e.key==='Escape')tutupKamera()});
 let water=0;try{const x=JSON.parse(localStorage.getItem('air'));if(x.d===today)water=x.v}catch{}
 function setWater(v){water=v;$('wn').textContent=`${v} dari 8 gelas`;document.querySelectorAll('#water button').forEach((b,i)=>b.classList.toggle('full',i<v));try{localStorage.setItem('air',JSON.stringify({d:today,v}));const h=load('airlog',{});if(v||h[key()]){h[key()]=v;keep('airlog',h)}if(v>=8)localStorage.setItem('full8',1)}catch{}}
 // pengingat lewat Google Calendar: tanpa server, notifikasi dikirim Calendar
