@@ -276,6 +276,15 @@ nav button:nth-child(2),nav button:nth-child(2).on{width:52px;height:52px;margin
 details>summary{cursor:pointer;font-weight:700;color:var(--fg)}details[open]>summary{margin-bottom:8px}#ad[open]{display:grid;gap:10px}
 #catat>div:empty{display:none}
 .legend{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mute)}.legend span{display:flex;align-items:center;gap:4px}.legend i{width:10px;height:10px;border-radius:3px}
+/* sudut lebih kotak; blur hanya di navbar dan keranjang: blur di banyak kartu bikin scroll patah-patah */
+.card,.w7,.cats,#foods,.lvl,.meter,.dd,.hari .grup,label,.opt,.thumb,.dd>button{border-radius:14px}
+.card,.w7,.cats,#foods{backdrop-filter:none;-webkit-backdrop-filter:none}
+button,button.card,button.ghost,button.chip,.rem a,.chips,.chips button,:is(#catat,#stat,#latih) .chips:before,.cats button,.tags button,label.scanbtn,#toast,.find label{border-radius:12px!important}
+.focus{border-radius:18px}.macro{border-radius:16px 16px 0 0}button.next{border-radius:0 0 16px 16px!important}
+.w7 button{border-radius:10px!important}#water button{border-radius:8px!important}#tray.open{border-radius:18px}.sheet{border-radius:20px 20px 0 0}
+.food .step button,.hari .item button,.hari .tutup,button.round,.wback,#heat [data-b]{border-radius:10px!important}
+nav{border-radius:22px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.28));backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 1px 1px #fff,0 10px 26px rgba(20,45,70,.22)}
+nav button,nav button:nth-child(2),nav button:nth-child(2).on{border-radius:14px!important}
 </style>
 <main>
 <section id="intro">
@@ -894,4 +903,4 @@ document.querySelector('nav').innerHTML=tabs.map(([t,p])=>`<button aria-label="$
 try{const d=JSON.parse(localStorage.getItem('cm'));if(d){for(const k in d)if($(k))$(k).value=d[k];document.querySelectorAll('select').forEach(x=>x.dispatchEvent(new Event('change')));R=calc(d);render();tab(0)}}catch{}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-<script src="cloud.js?v=12"></script>
+<script src="cloud.js?v=13"></script>
