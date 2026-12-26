@@ -64,12 +64,18 @@ function paint(){
   if(!user){const b=document.createElement('button');b.type='button';b.className='cloud';b.textContent='Masuk dengan Google';b.onclick=login;top.after(b);return}
   const el=document.createElement('div');el.className='card cloud';el.innerHTML='<b></b><p id="cstat"></p>';
   el.querySelector('b').textContent=user.email;el.querySelector('p').textContent=status;top.after(el);
+  document.getElementById('reset')?.remove();
   const out=document.createElement('button');out.type='button';out.className='cloud out';out.textContent='Keluar dari akun';out.onclick=logout;const del=document.createElement('button');del.type='button';del.className='cloud link';del.textContent='Hapus akun dan semua data';del.onclick=hapusAkun;
   document.getElementById('akun').append(out,del)}
 
 window.googleLogin=login;
 if(!hasSession())gate();
 const err=new URLSearchParams(location.hash.slice(1)||location.search).get('error_description');if(err)toast('Login Google gagal: '+err);
+// catat error dari HP pengguna (tabel galat), maksimal 3 per sesi; hanya bisa ditulis, dibaca lewat dashboard
+let sisa=3;
+const lapor=m=>{if(user&&sisa-->0)sb.from('galat').insert({pesan:String(m).slice(0,500),info:navigator.userAgent.slice(0,200)}).then(()=>{},()=>{})};
+addEventListener('error',e=>lapor(`${e.message} @${(e.filename||'').split('/').pop()}:${e.lineno}`));
+addEventListener('unhandledrejection',e=>lapor(e.reason?.stack||e.reason));
 const next=()=>{if(!user||!['intro','daftar'].some(i=>!document.getElementById(i).hidden))return;if(!localStorage.getItem('cm'))show('data')}; // kalau cm ada, apply() sudah memuat ulang halaman
 const open=openAkun;openAkun=()=>{open();paint()};
 if(!document.getElementById('home').hidden)render();

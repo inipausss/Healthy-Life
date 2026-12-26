@@ -15,3 +15,17 @@ create or replace function public.hapus_akun() returns void
   as $$ delete from auth.users where id = (select auth.uid()) $$;
 revoke all on function public.hapus_akun() from public, anon;
 grant execute on function public.hapus_akun() to authenticated;
+
+-- Laporan error dari app: pengguna hanya bisa menambah, kamu membacanya di Table Editor
+create table if not exists public.galat (
+  id bigint generated always as identity primary key,
+  user_id uuid not null default auth.uid() references auth.users on delete cascade,
+  waktu timestamptz not null default now(),
+  pesan text not null check (char_length(pesan) <= 500),
+  info text check (char_length(info) <= 200)
+);
+alter table public.galat enable row level security;
+create policy "tambah sendiri" on public.galat for insert to authenticated
+  with check ((select auth.uid()) = user_id);
+revoke all on public.galat from anon, authenticated;
+grant insert on public.galat to authenticated;
