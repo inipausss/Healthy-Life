@@ -285,6 +285,10 @@ button,button.card,button.ghost,button.chip,.rem a,.chips,.chips button,:is(#cat
 .food .step button,.hari .item button,.hari .tutup,button.round,.wback,#heat [data-b]{border-radius:10px!important}
 nav{border-radius:36px;background:linear-gradient(rgba(255,255,255,.5),rgba(255,255,255,.28));backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 1px 1px #fff,0 10px 26px rgba(20,45,70,.22)}
 nav button,nav button:nth-child(2),nav button:nth-child(2).on{border-radius:50%!important}
+/* ringan untuk HP: kartu rata tanpa bayangan dan gradasi, tanpa opacity per kotak; blur navbar diperkecil */
+.card,.w7,.cats,#foods,.lvl,.hari .grup{box-shadow:none;background:rgba(255,255,255,.7)}
+.tile.locked{opacity:1;background:rgba(255,255,255,.4);color:#8a94a1}.tile.locked strong,.tile.locked i .ic{color:#8a94a1}
+nav{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 </style>
 <main>
 <section id="intro">
@@ -903,4 +907,4 @@ document.querySelector('nav').innerHTML=tabs.map(([t,p])=>`<button aria-label="$
 try{const d=JSON.parse(localStorage.getItem('cm'));if(d){for(const k in d)if($(k))$(k).value=d[k];document.querySelectorAll('select').forEach(x=>x.dispatchEvent(new Event('change')));R=calc(d);render();tab(0)}}catch{}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-<script src="cloud.js?v=14"></script>
+<script src="cloud.js?v=15"></script>
