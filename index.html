@@ -3,9 +3,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#24526b">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json?v=2">
+<link rel="icon" href="icon-192.png?v=2">
+<link rel="apple-touch-icon" href="icon-192.png?v=2">
 <style>:root{color-scheme:light;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}body{margin:0;font-size:14px}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Healthy Life</title>
 <meta name="claude:search" content="Prototipe app catat makan dan latihan. Isi data tubuh, lihat estimasi lemak tubuh, IMT, dan jatah kalori per jam makan. Tema putih dengan nav bar kaca.">
@@ -289,10 +289,11 @@ nav button,nav button:nth-child(2),nav button:nth-child(2).on{border-radius:50%!
 .card,.w7,.cats,#foods,.lvl,.hari .grup{box-shadow:none;background:rgba(255,255,255,.7)}
 .tile.locked{opacity:1;background:rgba(255,255,255,.4);color:#8a94a1}.tile.locked strong,.tile.locked i .ic{color:#8a94a1}
 nav{backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.logo{background:none;overflow:hidden}.logo svg{width:100%;height:100%;display:block}
 </style>
 <main>
 <section id="intro">
-<div class="logo" data-ic="leaf"></div><h1>Healthy Life</h1><p>Teman makan sehat dan olahraga di rumah, dengan menu Indonesia.</p>
+<div class="logo"><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="ig" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0bd"/><stop offset=".55" stop-color="#3a6682"/><stop offset="1" stop-color="#1d4258"/></linearGradient></defs><rect width="512" height="512" fill="url(#ig)"/><path d="M118 268H394C394 344 332 398 256 398S118 344 118 268Z" fill="#fff"/><path d="M256 240C196 236 166 200 168 142C228 144 260 180 256 240Z" fill="#fff"/><path d="M270 240C268 198 292 170 340 168C342 212 316 240 270 240Z" fill="#fff" fill-opacity=".62"/></svg></div><h1>Healthy Life</h1><p>Teman makan sehat dan olahraga di rumah, dengan menu Indonesia.</p>
 <div class="card feat"><i data-ic="bowl"></i><span><b>Catat makan</b>Kalau kebanyakan, jatah makan berikutnya disesuaikan</span></div>
 <div class="card feat"><i data-ic="dumbbell"></i><span><b>Latihan di rumah</b>Jadwal harian dengan contoh gerakan, tanpa alat khusus</span></div>
 <div class="card feat"><i data-ic="chart"></i><span><b>Pantau hasil</b>Berat badan, kalori, dan streak</span></div>
@@ -907,4 +908,4 @@ document.querySelector('nav').innerHTML=tabs.map(([t,p])=>`<button aria-label="$
 try{const d=JSON.parse(localStorage.getItem('cm'));if(d){for(const k in d)if($(k))$(k).value=d[k];document.querySelectorAll('select').forEach(x=>x.dispatchEvent(new Event('change')));R=calc(d);render();tab(0)}}catch{}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-<script src="cloud.js?v=15"></script>
+<script src="cloud.js?v=16"></script>

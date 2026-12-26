@@ -1,6 +1,6 @@
 // Internet dulu (biar selalu versi terbaru), cache dipakai kalau offline. API Supabase tidak disentuh.
-const C='hl-7',LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
-const AWAL=['./','cloud.js?v=15','manifest.json','icon-192.png','icon-512.png','privacy.html',LIB];
+const C='hl-8',LIB='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js';
+const AWAL=['./','cloud.js?v=16','manifest.json?v=2','icon-192.png?v=2','icon-512.png?v=2','privacy.html',LIB];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>Promise.all(AWAL.map(u=>c.add(u).catch(()=>{})))))});
 // alamat github.io dipakai bersama app lain: hapus hanya cache berawalan hl-
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('hl-')&&k!==C).map(k=>caches.delete(k)))).then(()=>clients.claim())));
