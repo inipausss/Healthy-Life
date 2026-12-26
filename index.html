@@ -105,6 +105,9 @@ label.scanbtn{display:block;text-align:center;background:var(--blue);color:#fff;
 .food.sel{border-color:var(--blue);background:#eef2ff}
 .food>b{font-size:14px;line-height:1.3}.food>span{font-size:11px;color:var(--mute)}.food>strong{font-size:20px;margin-top:6px}.food small{font-size:11px;font-weight:500;color:var(--mute)}
 .food .step{justify-content:flex-end;margin-top:6px}.food .step b{font-size:15px;min-width:16px;text-align:center}.food .step button{font-size:16px;line-height:1}.food .step button.add{background:var(--lime)}
+.food .step input.gr{width:64px;min-width:0;padding:4px 6px;margin:0;text-align:center;font-size:15px}
+.paket{display:inline-flex;gap:2px}.paket svg{width:14px;height:14px;vertical-align:-2px}
+.paketf{display:flex;gap:8px;margin:8px 0}.paketf input{flex:1;min-width:0;margin:0;padding:8px 12px;font-size:13px}.paketf button{width:auto;margin:0;padding:8px 12px;font-size:13px;white-space:nowrap}
 .tags{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.tags button{flex:none;padding:7px 12px;font-size:12px;background:var(--card);color:var(--fg)}
 #tray{position:fixed;left:16px;right:16px;max-width:368px;margin:auto;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:6;display:none}
 #tray.open{display:grid;gap:8px;background:#fffffff2;backdrop-filter:blur(14px);border:1px solid #e3e8f4;border-radius:26px;padding:10px;box-shadow:0 14px 34px #14235a30;animation:in .35s var(--ease)}
@@ -292,7 +295,7 @@ const NAMA={age:'Usia',h:'Tinggi',w:'Berat',neck:'Lingkar leher',waist:'Lingkar 
 const tabs=[['Beranda','<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],['Catat','<path d="M12 5v14M5 12h14"/>'],['Statistik','<path d="M4 20V11M10 20V4M16 20v-7M22 20H2"/>'],['Latihan','<path d="M6 7v10M3 9.5v5M18 7v10M21 9.5v5M6 12h12"/>'],['Akun','<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>']];
 let R,EST=false;
 // alamat github.io dipakai bersama app lain milik user: hapus hanya kunci milik app ini, jangan localStorage.clear()
-const hapusData=()=>{try{['jam','cm','log','air','plan','ex','mine','bb','bbt','full8','airlog','sync','seen','bye','sb-ufhrrxnifaiwkyenfflw-auth-token'].forEach(k=>localStorage.removeItem(k))}catch{}};
+const hapusData=()=>{try{['jam','cm','log','air','plan','ex','mine','bb','bbt','full8','airlog','paket','sync','seen','bye','sb-ufhrrxnifaiwkyenfflw-auth-token'].forEach(k=>localStorage.removeItem(k))}catch{}};
 function show(id){tutupKamera();stopPlay();if(id!=='play')sleep();for(const s of ['intro','daftar','data','hasil','home','akun','catat','stat','latih','play'])$(s).hidden=s!==id;document.querySelector('nav').hidden=!['home','akun','catat','stat','latih'].includes(id);scrollTo(0,0);if(id==='data')wizStart()}
 function run(f){const t0=performance.now();f(0);(function step(t){const k=Math.min(1,Math.max(0,(t-t0)/600));f(1-(1-k)**3);if(k<1)requestAnimationFrame(step)})(t0)}
 function count(){const ring=document.querySelector('.ring'),el=ring.querySelector('b'),left=R.target-total(todayLog()).k;
@@ -380,7 +383,7 @@ function stats(){const at=k=>{const[y,m,d]=k.split('-').map(Number);return Date.
 function toast(t){const el=$('toast');el.textContent=t;el.classList.add('show');clearTimeout(el.t);el.t=setTimeout(()=>el.classList.remove('show'),2600)}
 let pick=0,cart=[],hari=null; // hari = tanggal lampau yang sedang diisi, null = hari ini
 const dk=()=>hari?key(hari):key(), isi=()=>LOG[dk()]||[];
-function openCatat(m,tgl){hari=tgl&&key(tgl)!==key()?tgl:null;if(m!==undefined)pick=m;else{const h=new Date().getHours();pick=h<10?0:h<15?1:h<21?2:3}cart=[];drawCatat();
+function openCatat(m,tgl){hari=tgl&&key(tgl)!==key()?tgl:null;if(m!==undefined)pick=m;else{const h=new Date().getHours();pick=h<10?0:h<15?1:h<21?2:3}cart=[];gram={};drawCatat();
   [...document.querySelector('nav').children].forEach((b,k)=>b.classList.toggle('on',k===1));show('catat')}
 // tambahan menu; nilai perkiraan per porsi (kkal, karbo, protein, lemak). ponytail: ganti dengan data TKPI
 const MORE={
@@ -404,6 +407,11 @@ const idOf=name=>FOOD.findIndex(f=>f[0]===name);
 const recent=()=>[...new Set(Object.keys(LOG).sort((a,b)=>new Date(b.replace(/-/g,'/'))-new Date(a.replace(/-/g,'/'))).flatMap(k=>[...LOG[k]].reverse().map(x=>idOf(x[0]))))].filter(i=>i>=0).slice(0,12);
 let cat=2;
 const qtyOf=i=>cart.filter(c=>c===i).length;
+let gram={}; // gram pilihan untuk bahan TKPI (nilainya per 100 g)
+const tkpi=i=>FOOD[i][1].endsWith('TKPI'), kali=i=>tkpi(i)?(gram[i]||100)/100:1, kkal=i=>FOOD[i][2]*kali(i);
+function jadi(i){const f=FOOD[i];return tkpi(i)?[f[0],`${gram[i]||100} g`,...f.slice(2,6).map(v=>v*kali(i)),pick]:[...f,pick]}
+// isi keranjang dari [nama, gram]
+function ambil(list){list.forEach(([nama,g])=>{const i=idOf(nama);if(i<0)return;if(tkpi(i)){gram[i]=g||100;if(!qtyOf(i))cart.push(i)}else cart.push(i)})}
 function setQty(i,d){if(d>0)cart.push(i);else{const k=cart.lastIndexOf(i);if(k>-1)cart.splice(k,1)}}
 function drawCatat(){
   let logged,shown=0,raf;
@@ -413,6 +421,7 @@ function drawCatat(){
   <div class="find"><label><input id="q" placeholder="Cari makanan" aria-label="Cari makanan"></label><label class="scanbtn" hidden tabindex="0" role="button" aria-label="Scan makanan dengan kamera">${ico('camera')}<input id="photo" type="file" accept="image/*" hidden></label></div>
   <div id="logged"></div>
   <div id="scan"></div>
+  <div id="paket" class="tags"></div>
   <div class="cats">${CATS.map(([c],i)=>`<button class="${i===cat?'on':''}" data-c="${i}">${c}</button>`).join('')}</div>
   <div id="foods"></div>
   <details class="card" id="own"><summary>+ Tambah makanan sendiri</summary><form id="ownf">
@@ -424,31 +433,38 @@ function drawCatat(){
   const list=()=>{const t=$('q').value.trim().toLowerCase();
     const words=t.split(/\s+/),hit=t?FOOD.map((f,i)=>i).filter(i=>words.every(w=>FOOD[i][0].toLowerCase().includes(w))):[];
     const ids=t?hit.slice(0,30):cat?CATS[cat][1]:recent();
-    $('foods').innerHTML=ids.map((i,k)=>{const f=FOOD[i],q=qtyOf(i);return`<div class="food ${q?'sel':''}" style="animation-delay:${k*.04}s"><b>${f[0]}</b><span>${f[1]}</span><strong>${f[2]}<small> kkal</small></strong><div class="step">${q?`<button data-f="${i}" data-d="-1" aria-label="Kurangi ${f[0]}">−</button><b>${q}</b>`:''}<button class="add" data-f="${i}" data-d="1" aria-label="Tambah ${f[0]}">+</button></div></div>`}).join('')||'<p>Tidak ada di daftar.</p>';if(hit.length>30)$('foods').insertAdjacentHTML('beforeend',`<p>${n(hit.length)} hasil. Tambah kata untuk menyempitkan.</p>`);
+    $('foods').innerHTML=ids.map((i,k)=>{const f=FOOD[i],q=qtyOf(i);return`<div class="food ${q?'sel':''}" style="animation-delay:${k*.04}s"><b>${f[0]}</b><span>${f[1]}</span><strong>${f[2]}<small> kkal</small></strong><div class="step">${q?`<button data-f="${i}" data-d="-1" aria-label="Kurangi ${f[0]}">−</button>`:''}${q&&tkpi(i)?`<input class="gr" type="number" inputmode="numeric" min="1" max="2000" data-gr="${i}" value="${gram[i]||100}" aria-label="Gram ${f[0]}"><b>g</b>`:`${q?`<b>${q}</b>`:''}<button class="add" data-f="${i}" data-d="1" aria-label="Tambah ${f[0]}">+</button>`}</div></div>`}).join('')||'<p>Tidak ada di daftar.</p>';if(hit.length>30)$('foods').insertAdjacentHTML('beforeend',`<p>${n(hit.length)} hasil. Tambah kata untuk menyempitkan.</p>`);
     if(!ids.length)$('foods').innerHTML=`<p>${t?'Tidak ketemu. Tambahkan sendiri di bawah.':'Belum ada makanan di sini.'}</p>`;
     $('foods').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{setQty(+b.dataset.f,+b.dataset.d);list();$('foods').classList.add('still')});
+    $('foods').querySelectorAll('[data-gr]').forEach(x=>x.oninput=()=>{const v=+x.value;gram[+x.dataset.gr]=v>=1&&v<=2000?Math.round(v):100;tray()});
     tray()};
   const meal=()=>{logged=isi().map((x,i)=>[x,i]).filter(([x])=>x[6]===pick);
     $('jn').textContent='Jatah '+meals[pick][0].toLowerCase();$('jq').textContent=n(jatah())+' kkal';
     $('logged').innerHTML=logged.length?`<div class="tags">${logged.map(([x,i])=>`<button data-del="${i}" aria-label="Hapus ${x[0]} dari catatan">✓ ${x[0]} ✕</button>`).join('')}<button id="atur">Atur porsi</button></div>`:'';
     if($('atur'))$('atur').onclick=()=>buka(hari||new Date());
     const last=(LOG[key((hari?+hari:Date.now())-864e5)]||[]).filter(x=>x[6]===pick&&idOf(x[0])>=0);
-    if(!logged.length&&last.length){$('logged').innerHTML=`<button class="ghost" id="again">↻ ${hari?'Sama seperti hari sebelumnya':'Sama seperti kemarin'}: ${last.map(x=>x[0]).join(', ')}</button>`;$('again').onclick=()=>{last.forEach(x=>cart.push(idOf(x[0])));$('logged').innerHTML='';list()}}
+    if(!logged.length&&last.length){$('logged').innerHTML=`<button class="ghost" id="again">↻ ${hari?'Sama seperti hari sebelumnya':'Sama seperti kemarin'}: ${last.map(x=>x[0]).join(', ')}</button>`;$('again').onclick=()=>{ambil(last.map(x=>[x[0],parseInt(x[1])*(x[7]||1)]));$('logged').innerHTML='';list()}}
     $('logged').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{LOG[dk()].splice(+b.dataset.del,1);try{localStorage.setItem('log',JSON.stringify(LOG))}catch{}meal();tray()})};
+  const paket=()=>{const P=load('paket',[]);
+    $('paket').innerHTML=P.map(([nama],i)=>`<span class="paket"><button type="button" data-p="${i}">${ico('utensils')} ${aman(nama)}</button><button type="button" data-px="${i}" aria-label="Hapus paket ${aman(nama)}">✕</button></span>`).join('');
+    $('paket').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{ambil(P[+b.dataset.p][1]);list()});
+    $('paket').querySelectorAll('[data-px]').forEach(b=>b.onclick=()=>{if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Hapus?';return}keep('paket',P.filter((_,i)=>i!==+b.dataset.px));paket()})};
   // angka kkal dan bar bergerak dari nilai yang sedang tampil ke nilai baru
   const tween=(to,q,over)=>{cancelAnimationFrame(raf);const from=shown,t0=performance.now();(function step(t){const k=Math.min(1,Math.max(0,(t-t0)/700));shown=from+(to-from)*(1-(1-k)**3);
     $('sum').innerHTML=`${n(shown)}<small> kkal ${over?`· lebih ${n(to-q)}`:'terisi'}</small>`;$('fill').style.width=Math.min(100,shown/q*100)+'%';if(k<1)raf=requestAnimationFrame(step)})(t0)};
-  const tray=()=>{const k=cart.reduce((a,i)=>a+FOOD[i][2],0),done=total(logged.map(([x])=>x)).k,q=jatah(),over=done+k>q&&done+k>0;
+  const tray=()=>{const k=cart.reduce((a,i)=>a+kkal(i),0),done=total(logged.map(([x])=>x)).k,q=jatah(),over=done+k>q&&done+k>0;
     tween(done+k,q,over);$('fill').parentNode.parentNode.classList.toggle('over',over);
     $('tray').className=cart.length?'open':'';
-    $('tray').innerHTML=cart.length?`<div class="tags">${[...new Set(cart)].map(i=>`<button data-less="${i}" aria-label="Kurangi ${FOOD[i][0]}">${FOOD[i][0]} ×${qtyOf(i)} −</button>`).join('')}</div><button id="save">Simpan · ${n(k)} kkal</button>`:'';
+    $('tray').innerHTML=cart.length?`<div class="tags">${[...new Set(cart)].map(i=>`<button data-less="${i}" aria-label="Kurangi ${FOOD[i][0]}">${FOOD[i][0]} ${tkpi(i)?`${gram[i]||100} g`:`×${qtyOf(i)}`} −</button>`).join('')}</div><form id="paketf" class="paketf"><input name="nama" required maxlength="30" placeholder="Nama paket" aria-label="Nama paket"><button class="ghost">Jadikan paket</button></form><button id="save">Simpan · ${n(k)} kkal</button>`:'';
+    if($('paketf'))$('paketf').onsubmit=e=>{e.preventDefault();const nama=e.target.nama.value.replace(/[<>&"'`]/g,'').trim();if(!nama)return;
+      const isiP=cart.map(i=>[FOOD[i][0],tkpi(i)?gram[i]||100:0]);keep('paket',[...load('paket',[]).filter(p=>p[0]!==nama),[nama,isiP]]);e.target.reset();paket();toast('Paket disimpan')};
     $('tray').querySelectorAll('[data-less]').forEach(b=>b.onclick=()=>{setQty(+b.dataset.less,-1);list()});
     if($('save'))$('save').onclick=save};
-  const save=()=>{const before=stats(),k=dk();LOG[k]=[...isi(),...cart.map(i=>[...FOOD[i],pick])];cart=[];try{localStorage.setItem('log',JSON.stringify(LOG))}catch{}
+  const save=()=>{const before=stats(),k=dk();LOG[k]=[...isi(),...cart.map(jadi)];cart=[];gram={};try{localStorage.setItem('log',JSON.stringify(LOG))}catch{}
     const after=stats(),eaten=total(isi().filter(x=>x[6]===pick)).k,over=Math.round(eaten-R.target*meals[pick][1]);
     if(hari){const t=hari;hari=null;tab(0);buka(t);return toast('Tersimpan')}
     tab(0);toast(after.level>before.level?`Naik ke level ${after.level}: ${after.title}`:over>0?`Lebih ${n(over)} kkal. Jatah berikutnya disesuaikan.`:after.cur>before.cur?`Streak ${after.cur} hari`:'Tersimpan')};
-  $('q').oninput=()=>{$('foods').classList.remove('still');list()};meal();list();
+  $('q').oninput=()=>{$('foods').classList.remove('still');list()};meal();list();paket();
   $('ownf').onsubmit=e=>{e.preventDefault();const v=Object.fromEntries(new FormData(e.target)),clean=x=>x.replace(/[<>&"'`]/g,'').trim();
     if(!clean(v.nama))return;const f=[clean(v.nama),clean(v.porsi)||'1 porsi',+v.k,+v.m0,+v.m1,+v.m2];
     keep('mine',[...load('mine',[]),f]);const id=FOOD.push(f)-1;MINE.push(id);cart.push(id);cat=1;$('q').value='';e.target.reset();$('own').open=false;
@@ -503,7 +519,7 @@ function openAkun(){
   <div class="grid3">${st.badges.map(([ic,t,d,ok])=>`<div class="card tile ${ok?'':'locked'}"><i>${ico(ok?ic:'lock')}</i><strong>${t}</strong>${d}</div>`).join('')}</div>
   <h2>Pengaturan</h2><button class="ghost" id="edit">Ubah data diri</button><h2>Pengingat</h2><p>Atur jamnya, lalu tambahkan ke Google Calendar. Ketuk Simpan di sana.</p>${remind()}<button class="ghost" id="backup">Salin cadangan data</button><details class="card"><summary>Pulihkan cadangan</summary><textarea id="rs" rows="4" aria-label="Tempel teks cadangan" placeholder="Tempel teks cadangan di sini"></textarea><button id="restore">Pulihkan</button></details><button class="ghost" id="reset">Hapus semua data</button><div class="card"><b>Tentang</b><p>Healthy Life memberi perkiraan, bukan diagnosis atau saran medis. Khusus usia 18 tahun ke atas. Kalau hamil, menyusui, atau punya penyakit, tanyakan dokter sebelum mengatur makan atau berlatih. Data makanan: TKPI 2017 dan perkiraan porsi.</p><p>Ada bug atau saran? Kirim ke <a href="mailto:williprabowoendi@gmail.com?subject=Masukan%20Healthy%20Life">williprabowoendi@gmail.com</a></p><a href="privacy.html" target="_blank">Kebijakan Privasi</a></div>`;
   $('akun').querySelectorAll('[data-r]').forEach(i=>i.onchange=()=>{if(!i.value)return;const t={...load('jam',{}),[i.dataset.r]:i.value};keep('jam',t);i.closest('.rem').querySelector('a').href=calURL(i.dataset.r,i.value)});
-  const KEYS=['jam','cm','log','air','plan','ex','mine','bb','bbt','full8','airlog'];
+  const KEYS=['jam','cm','log','air','plan','ex','mine','bb','bbt','full8','airlog','paket'];
   $('backup').onclick=()=>{let t='';try{t=JSON.stringify(Object.fromEntries(KEYS.map(k=>[k,localStorage.getItem(k)]).filter(x=>x[1]!=null)))}catch{}
     const show=()=>{const a=$('rs');a.closest('details').open=true;a.value=t;a.select();toast('Salin teks ini dan simpan')};
     navigator.clipboard?navigator.clipboard.writeText(t).then(()=>toast('Cadangan disalin'),show):show()};
@@ -824,4 +840,4 @@ document.querySelector('nav').innerHTML=tabs.map(([t,p])=>`<button aria-label="$
 try{const d=JSON.parse(localStorage.getItem('cm'));if(d){for(const k in d)if($(k))$(k).value=d[k];document.querySelectorAll('select').forEach(x=>x.dispatchEvent(new Event('change')));R=calc(d);render();tab(0)}}catch{}
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
-<script src="cloud.js?v=10"></script>
+<script src="cloud.js?v=11"></script>
