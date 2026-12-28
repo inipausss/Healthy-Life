@@ -354,3 +354,45 @@ html.gelap #play.resting p{color:var(--mute)}
 html.gelap .opt{color:#fff}
 html.gelap .tema button{background:var(--kaca);color:#fff;border:var(--tepi)}html.gelap .tema button[aria-pressed=true]{background:#fff;color:#000}
 html{min-height:100%}
+html.gelap .cal button.h1{background:#8fc9a8;color:#000}html.gelap .cal button.h2{background:#ffc26b;color:#000}html.gelap .cal button.h3{background:#f4772e;color:#fff}html.gelap .cal button.h4{background:#b3261e;color:#fff}
+/* ===== desktop: sidebar, hero, dua panel ===== */
+.today{display:none}
+@media(min-width:900px){
+nav,html.gelap nav{left:16px;top:16px;bottom:16px;transform:none;width:220px;max-width:none;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;padding:18px 12px;border-radius:18px}
+nav::before{content:'Healthy Life';font-size:18px;font-weight:800;color:var(--fg);padding:4px 0 18px 42px;background:url(icon-192.png?v=2) left 4px top 0/32px no-repeat;line-height:32px}
+nav button,nav button:nth-child(2),nav button:nth-child(2).on{width:100%;height:46px;margin:0;padding:0 14px;border-radius:12px!important;flex-direction:row;justify-content:flex-start;gap:12px;font-size:14px;order:0}
+nav button>span{display:inline}
+nav button:nth-child(2) svg{width:22px;height:22px;stroke-width:1.8}
+nav button:nth-child(2),html.gelap nav button:nth-child(2){background:none;color:var(--fg);border:0;box-shadow:none}
+nav button.on,nav button:nth-child(2).on{background:var(--fg);color:#fff}
+html.gelap nav button{color:#fff}
+html.gelap nav button.on,html.gelap nav button:nth-child(2).on{background:#fff;color:#000}
+nav button:nth-child(n){order:0}
+nav button:last-child{margin-top:auto}
+main:has(>:is(#home,#catat,#stat,#latih,#akun):not([hidden])){max-width:1360px;padding:32px 32px 48px 268px}
+:is(#home,#latih):not([hidden]),#catat:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;align-items:start;align-content:start}
+/* beranda */
+#home:not([hidden]){grid-template-rows:auto auto auto 1fr}
+#home>.hd,#home>.stack{grid-column:1/-1}
+#home>.stack{grid-template-columns:minmax(0,3fr) minmax(0,2fr);background:#0e151c;border-radius:18px;padding:8px;margin:0 0 20px;box-shadow:0 16px 36px rgba(14,21,28,.25)}
+#home .focus,html.gelap #home .focus{grid-area:1/1/3/2;background:none;border:0;box-shadow:none;color:#fff;backdrop-filter:none}
+#home .focus :is(small,p,p strong,h3){color:#fff}#home .focus h3{font-size:30px;margin:10px 0 6px}
+#home .focus button{width:auto;padding:0 26px;background:#fff;color:#000}
+#home .macro,#home button.next,html.gelap #home .macro,html.gelap #home button.next{grid-column:2;margin:8px;border-radius:14px!important;background:rgba(255,255,255,.1);color:#fff;border:0;box-shadow:none;align-self:stretch}
+#home .macro{flex-direction:column;justify-content:center;gap:8px}#home .macro *,#home button.next *{color:#fff}
+html.gelap #home>.stack{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28)}
+#home>.sec,#home>.w7{display:none}
+#home>#heat{display:block!important;grid-area:3/1/5/2;margin:0}#home #heat .cal button{aspect-ratio:auto;height:36px}
+#home>.today{display:block;grid-area:3/2;margin:0 0 12px}.today .row{padding:10px 0;border-top:1px solid #8883}.today b+.row{margin-top:6px}
+#home>.card:last-child{grid-area:4/2}
+/* catat: daftar kiri, piring kanan */
+#catat:not([hidden]){grid-template-columns:minmax(0,6fr) minmax(0,5fr);grid-template-rows:repeat(10,auto) 1fr;padding-bottom:0}
+#catat>*{grid-column:2}#catat>h1{grid-column:1/-1}
+#catat>.chips{grid-row:2}#catat>.meter{grid-row:3}#catat>#find{grid-row:4}#catat>#logged{grid-row:5}#catat>#scan{grid-row:6}#catat>#paket{grid-row:7}#catat>#tray{grid-row:8}#catat>#own{grid-row:9}#catat>p{grid-row:10}
+#catat>.cats{grid-area:2/1;flex-wrap:wrap;border-radius:14px}#catat>#foods{grid-area:3/1/-1/2}
+#catat #tray{position:static;max-width:none;margin:0}
+#latih>:nth-child(-n+2){grid-column:1/-1}
+#stat:not([hidden]){display:block;columns:2;column-gap:20px}#stat>*{break-inside:avoid;margin:0 0 12px}#stat>:nth-child(-n+3){column-span:all}
+#akun:not([hidden]){display:block;columns:2;column-gap:20px}#akun>*{break-inside:avoid;margin:0 0 12px}#akun>.row:first-child{column-span:all}#akun>h2{break-after:avoid}
+.shade{align-items:center}.sheet,.sheet.hari{border-radius:20px;max-width:480px;width:100%;justify-self:center}
+}
